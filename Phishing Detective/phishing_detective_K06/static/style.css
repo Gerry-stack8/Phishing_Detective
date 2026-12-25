@@ -345,7 +345,7 @@ footer {
   background-image:
     linear-gradient(to bottom, var(--background) 0%, transparent 60%),
     linear-gradient(rgba(0, 0, 0, var(--bottom-overlay)), rgba(0, 0, 0, var(--bottom-overlay))),
-    url("images/bottom-space.jpg");
+    url("images/FooterImage.jpg");
   background-size: cover;
   background-position: center bottom;
 }
@@ -389,7 +389,7 @@ html, body { overflow-x: clip; }   /* cegah scroll ke samping */
   background-image:
     linear-gradient(to bottom, var(--background) 0%, transparent 30%, transparent 65%, var(--background) 100%),
     linear-gradient(rgba(0, 0, 0, var(--middle-overlay)), rgba(0, 0, 0, var(--middle-overlay))),
-    url("images/middle-space.jpg");
+    url("images/MiddleImage.jpg");
   background-size: cover;
   background-position: center;
 }
