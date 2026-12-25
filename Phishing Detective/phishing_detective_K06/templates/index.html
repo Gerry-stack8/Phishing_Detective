@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Detective</title>
+  <!-- Font: Space Grotesk (judul) dan Inter (teks, navbar, input) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <!-- url_for('static', ...) = cara Flask menulis alamat file di folder static -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- NAVBAR: logo, nama aplikasi, dan menu (tautan ke bagian-bagian halaman) -->
+  <header class="navbar">
+    <div class="nav-content">
+      <div class="logo">
+        <img src="{{ url_for('static', filename='Logo PD bg 1.png') }}" alt="Logo Phishing Detective">
+      </div>
+      <div class="brand">Phishing Detective</div>
+      <nav class="nav-links" aria-label="Menu utama">
+        <a href="#analisis">Analisis</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#tips">Tips</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- JUDUL / HERO -->
+  <section class="hero">
+    <span class="badge">🔎 Edukasi Keamanan Siber</span>
+    <h1>Detect Phishing Early</h1>
+    <p>Tempel pesan yang kamu curigai, lalu lihat indikator phishing dan tingkat risikonya sebelum kamu bertindak.</p>
+    <p><small id="kodePengguna"></small><br><small>Gunakan pesan simulasi saja. Pesan yang dianalisis dicatat secara anonim (tanpa nama) untuk keperluan pengujian.</small></p>
+  </section>
+
+  <main class="container">
+
+    <!-- INPUT PESAN -->
+    <section class="card" id="analisis">
+      <h2 class="section-title">Analisis Pesan Phishing</h2>
+      <form id="scanForm">
+        <label for="messageInput"><strong>Tempel isi pesan yang ingin diperiksa</strong></label>
+        <textarea
+          id="messageInput"
+          class="message-input"
+          maxlength="1000"
+          placeholder="Contoh: Rekening Anda diblokir! Segera klik tautan ini dan kirim kode OTP Anda."
+        ></textarea>
+        <div class="input-meta">
+          <span class="form-error" id="formError" role="alert"></span>
+          <span id="charCount">0 / 1000</span>
+        </div>
+
+        <!-- Pilihan skenario: isinya diisi oleh script.js dari scenarios.json -->
+        <div class="sample-row">
+          <label for="scenarioSelect">Atau pilih skenario contoh:</label>
+          <select id="scenarioSelect" class="scenario-select">
+            <option value="">-- pilih skenario --</option>
+          </select>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="primary-button" id="analyzeButton">Analisis Pesan</button>
+          <button type="button" class="secondary-button" id="clearButton">Hapus</button>
+        </div>
+      </form>
+      <p class="small-note">⚠️ Gunakan pesan simulasi saja. Jangan masukkan password, OTP, PIN, atau data pribadi asli.</p>
+    </section>
+
+    <!-- LEGENDA TINGKAT RISIKO (rentang skor sesuai Skenario.py) -->
+    <section>
+      <h2 class="section-title on-light">Tingkat Risiko</h2>
+      <div class="risk-grid">
+        <div class="risk-card safe">
+          <div class="risk-icon">🛡️</div>
+          <h3>AMAN</h3>
+          <p>Risiko rendah</p>
+          <div class="range">Skor 0–29</div>
+        </div>
+        <div class="risk-card warning">
+          <div class="risk-icon">⚠️</div>
+          <h3>WASPADA</h3>
+          <p>Risiko sedang</p>
+          <div class="range">Skor 30–59</div>
+        </div>
+        <div class="risk-card danger">
+          <div class="risk-icon">🚨</div>
+          <h3>BERBAHAYA</h3>
+          <p>Risiko tinggi</p>
+          <div class="range">Skor 60–100</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HASIL ANALISIS (tersembunyi sampai ada hasil dari Python) -->
+    <section class="card result-card" id="resultCard" aria-live="polite">
+      <div class="result-top">
+        <h2 class="section-title" style="margin: 0;">Hasil Analisis</h2>
+        <span class="status-label" id="statusLabel"></span>
+      </div>
+
+      <p class="result-label">Pesan yang diperiksa (frasa mencurigakan disorot):</p>
+      <div class="message-box" id="checkedMessage"></div>
+
+      <p class="result-label">Risk Score</p>
+      <div class="score" id="scoreText"></div>
+      <p class="small-note" id="capNote"></p>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <h3>Kategori indikator</h3>
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <h3>Indikator yang ditemukan</h3>
+      <ul class="indicator-list" id="indicatorList"></ul>
+
+      <div class="recommendation">
+        <strong>Rekomendasi</strong>
+        <p id="recommendationText"></p>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja">
+      <h2 class="section-title on-light">Cara Kerja</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Tempel pesan</h3>
+          <p>Salin isi SMS, email, atau chat yang mencurigakan ke kotak analisis.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Cocokkan frasa</h3>
+          <p>Pesan dicocokkan dengan daftar frasa mencurigakan yang dikelompokkan dalam beberapa kategori.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Hitung skor</h3>
+          <p>Bobot setiap frasa dijumlahkan (maksimal 100) lalu ditentukan tingkat risikonya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS KEAMANAN -->
+    <section id="tips">
+      <h2 class="section-title on-light">Tips Mengenali Phishing</h2>
+      <div class="tips-grid">
+        <div class="tip">
+          <h3>Waspadai pesan yang mendesak</h3>
+          <p>Penipu suka membuat panik: "akun diblokir", "batas waktu hari ini". Tenang dulu sebelum bertindak.</p>
+        </div>
+        <div class="tip">
+          <h3>Jangan bagikan OTP, PIN, dan kata sandi</h3>
+          <p>Pihak resmi tidak akan meminta data rahasia ini lewat pesan.</p>
+        </div>
+        <div class="tip">
+          <h3>Periksa tautan sebelum diklik</h3>
+          <p>Tautan pendek seperti bit.ly menyembunyikan tujuan sebenarnya. Lebih aman buka situs resmi lewat aplikasi atau browser sendiri.</p>
+        </div>
+        <div class="tip">
+          <h3>Verifikasi lewat kanal resmi</h3>
+          <p>Hubungi layanan pelanggan menggunakan nomor yang tertera di situs atau aplikasi resmi, bukan nomor dari pesan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG APLIKASI -->
+    <section class="card about" id="tentang">
+      <h2 class="section-title">Tentang Phishing Detective</h2>
+      <p>Phishing Detective adalah proyek pembelajaran untuk mengenali indikator phishing dan ransomware pada pesan teks.</p>
+      <strong>Batasan yang perlu kamu tahu:</strong>
+      <ul>
+        <li>Pemeriksaan memakai pencocokan kata atau frasa sederhana, bukan kecerdasan buatan.</li>
+        <li>Hasil AMAN bukan jaminan pesan benar-benar aman.</li>
+        <li>Hasil analisis bukan pengganti pemeriksaan keamanan profesional.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    Phishing Detective © 2026
+  </footer>
+
+  <!-- JavaScript ada di file sendiri: static/script.js -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

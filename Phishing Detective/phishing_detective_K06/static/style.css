@@ -1,0 +1,395 @@
+/* =========================================================
+   1. PENGATURAN WARNA DAN FONT
+   Semua warna disimpan di sini sebagai "variabel" (--nama).
+   Kalau mau ganti warna tema, cukup ubah di bagian ini saja.
+   ========================================================= */
+:root {
+  /* Palet Deep Space */
+  --background: #05080F;     /* Space Black: latar halaman */
+  --surface: #0B142B;        /* Midnight Blue: navbar dan kartu */
+  --surface-light: #163A70;  /* Deep Space Blue: hover dan rekomendasi */
+  --primary: #247BFF;        /* Electric Blue: tombol utama */
+  --primary-dark: #1A66DB;   /* biru saat tombol disentuh kursor */
+  --accent: #22D3EE;         /* Cyber Cyan: aksen kecil */
+  --text: #F1F5F9;
+  --on-surface: #F1F5F9;
+  --muted: #A8B8CC;
+  --muted-on-surface: #A8B8CC;
+  --border: rgba(36, 123, 255, .22);
+  --border-on-surface: rgba(36, 123, 255, .28);
+  --input-bg: #070D1C;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+
+  /* Wallpaper hero */
+  --wallpaper: url("images/space-wallpaper.jpg");
+  --overlay-opacity: 0.55;   /* 0 = tanpa gelap, 1 = hitam penuh */
+  --nav-height: 73px;
+
+  /* Font */
+  --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  /* Warna tingkat risiko */
+  --safe: #4ADE80;
+  --safe-bg: #0B2A1E;
+  --warning: #FBBF24;
+  --warning-bg: #2E230B;
+  --danger: #F87171;
+  --danger-bg: #331318;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;   /* gulir halus saat klik menu */
+  scroll-padding-top: 90px;  /* supaya judul tidak tertutup navbar */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; }
+button { font-family: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+/* =========================================================
+   2. NAVBAR
+   ========================================================= */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-content {
+  max-width: 1100px;
+  margin: auto;
+  min-height: 72px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; overflow: hidden; }
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.brand { color: white; font-size: 18px; font-weight: 700; letter-spacing: .2px; }
+
+.nav-links { margin-left: auto; display: flex; gap: 6px; }
+.nav-links a {
+  color: var(--muted-on-surface);
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background .2s, color .2s;
+}
+.nav-links a:hover { background: rgba(36, 123, 255, .16); color: var(--accent); }
+
+/* =========================================================
+   3. LAYOUT UTAMA DAN HERO
+   ========================================================= */
+.container { width: min(100% - 40px, 900px); margin: 0 auto; }
+section { margin-top: 30px; }
+
+/* Hero: setinggi satu layar (dikurangi navbar), jadi bagian analisis
+   baru terlihat setelah digulir */
+.hero {
+  margin-top: 0;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));  /* lebih pas di browser HP */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background-image:
+    linear-gradient(to bottom, transparent 75%, var(--background)),
+    linear-gradient(rgba(0, 0, 0, var(--overlay-opacity)), rgba(0, 0, 0, var(--overlay-opacity))),
+    var(--wallpaper);
+  background-size: cover;
+  background-position: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(5, 8, 15, .65);
+  color: var(--accent);
+  border: 1px solid rgba(34, 211, 238, .35);
+  border-radius: 30px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6.5vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.hero p { max-width: 600px; font-size: clamp(15px, 2vw, 18px); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.hero p + p { margin-top: 22px; font-size: 15px; color: var(--muted); }
+
+#analisis { margin-top: 56px; }
+
+/* =========================================================
+   4. KARTU DAN FORM PESAN
+   Panel navy gelap dengan garis tepi biru redup.
+   ========================================================= */
+.card {
+  background: var(--surface);
+  color: var(--on-surface);
+  border: 1px solid var(--border-on-surface);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+.card h2, .card h3, .card strong { color: white; }
+
+.section-title { font-size: 20px; margin-bottom: 16px; }
+.section-title.on-light { color: var(--text); }
+
+.message-input {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px 15px;
+  background: var(--input-bg);
+  color: var(--on-surface);
+  border: 1px solid var(--border-on-surface);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  margin: 8px 0 6px;
+}
+.message-input::placeholder { color: #71829C; }
+.message-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34, 211, 238, .18); }
+
+.input-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted-on-surface); }
+.form-error { color: #FCA5A5; min-height: 18px; }
+
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; }
+.sample-row label { font-size: 13px; color: var(--muted-on-surface); }
+
+.scenario-select {
+  flex: 1;
+  min-width: 200px;
+  background: var(--input-bg);
+  color: var(--on-surface);
+  border: 1px solid var(--border-on-surface);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.scenario-select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(34, 211, 238, .18); }
+
+.button-row { display: flex; gap: 10px; }
+
+.primary-button {
+  flex: 1;
+  border: 0;
+  border-radius: 9px;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+.primary-button:hover { background: var(--primary-dark); }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+
+.secondary-button {
+  border: 1px solid var(--border-on-surface);
+  border-radius: 9px;
+  padding: 14px 20px;
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.secondary-button:hover { background: var(--surface-light); }
+
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.small-note { color: var(--muted-on-surface); font-size: 12px; margin-top: 12px; }
+
+/* =========================================================
+   5. LEGENDA TINGKAT RISIKO
+   Ini kartu informasi, bukan tombol.
+   ========================================================= */
+.risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.risk-card { border: 1px solid currentColor; border-radius: 12px; padding: 18px 12px; text-align: center; }
+.risk-card .risk-icon { font-size: 25px; margin-bottom: 5px; }
+.risk-card h3 { font-size: 15px; margin-bottom: 3px; color: inherit; }
+.risk-card p { font-size: 12px; }
+.risk-card .range { font-size: 12px; font-weight: 700; margin-top: 4px; }
+
+.safe    { background: var(--safe-bg);    color: var(--safe); }
+.warning { background: var(--warning-bg); color: var(--warning); }
+.danger  { background: var(--danger-bg);  color: var(--danger); }
+
+/* =========================================================
+   6. HASIL ANALISIS
+   ========================================================= */
+.result-card { display: none; }       /* tersembunyi sampai tombol ditekan */
+.result-card.show { display: block; }
+
+
+.result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.status-label { padding: 6px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; }
+
+.result-label { margin-top: 18px; font-weight: 700; color: white; }
+
+.message-box {
+  background: var(--input-bg);
+  border: 1px solid var(--border-on-surface);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* penyorotan frasa mencurigakan di dalam pesan */
+mark.sus {
+  background: rgba(250, 204, 21, .25);
+  color: #FDE68A;
+  border-bottom: 2px solid #FACC15;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.score { font-size: 34px; font-weight: 700; margin: 8px 0; color: white; }
+.score small { font-size: 16px; color: var(--muted-on-surface); font-weight: 400; }
+
+.progress-track { height: 9px; background: var(--input-bg); border-radius: 20px; overflow: hidden; margin: 10px 0 22px; }
+.progress-bar { width: 0; height: 100%; border-radius: inherit; transition: width .4s; }
+
+.result-card h3 { margin-top: 22px; font-size: 16px; }
+
+.indicator-list { list-style: none; margin-top: 10px; }
+.indicator-list li {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border-on-surface);
+  font-size: 14px; color: var(--on-surface);
+}
+.indicator-list .cat { display: block; font-size: 12px; color: var(--muted-on-surface); }
+.indicator-list .point { font-weight: 700; color: #FDE68A; white-space: nowrap; }
+
+.category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.category-item {
+  border: 1px solid var(--border-on-surface); border-radius: 10px; padding: 10px 12px; font-size: 13px;
+}
+.category-item.found { border-color: #FACC15; background: rgba(250, 204, 21, .07); }
+.category-item .state { display: block; font-size: 12px; margin-top: 2px; color: var(--muted-on-surface); }
+.category-item.found .state { color: #FDE68A; font-weight: 700; }
+
+.recommendation { background: var(--surface-light); border-radius: 10px; padding: 17px; margin-top: 22px; }
+.recommendation p { color: var(--on-surface); font-size: 14px; margin-top: 5px; }
+
+/* =========================================================
+   7. CARA KERJA, TIPS, TENTANG
+   Bagian ini berada langsung di atas latar Space Black.
+   ========================================================= */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.step .num {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--surface-light); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 10px;
+}
+.step h3 { font-size: 15px; margin-bottom: 4px; color: var(--text); }
+.step p { font-size: 13px; color: var(--muted); }
+
+.tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.tip { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; }
+.tip h3 { font-size: 15px; color: var(--text); margin-bottom: 3px; }
+.tip p { font-size: 13px; color: var(--muted); }
+
+.about p { color: var(--on-surface); font-size: 14px; margin-bottom: 10px; }
+.about ul { margin: 6px 0 0 20px; font-size: 14px; color: var(--on-surface); }
+.about li { margin-bottom: 4px; }
+
+/* =========================================================
+   8. FOOTER
+   ========================================================= */
+/* Gambar penutup di bagian bawah halaman */
+footer {
+  --bottom-overlay: 0.4;   /* kegelapan gambar: 0 sampai 1 */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: clamp(260px, 38vw, 520px);
+  padding: 45px 15px 25px;
+  color: var(--text);
+  font-size: 12px;
+  text-shadow: 0 1px 6px #000;
+  background-image:
+    linear-gradient(to bottom, var(--background) 0%, transparent 60%),
+    linear-gradient(rgba(0, 0, 0, var(--bottom-overlay)), rgba(0, 0, 0, var(--bottom-overlay))),
+    url("images/bottom-space.jpg");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* =========================================================
+   9. RESPONSIVE UNTUK HP
+   ========================================================= */
+@media (max-width: 700px) {
+  .container { width: min(100% - 28px, 900px); }
+  .nav-content { padding: 10px 15px; }
+  .nav-links { display: none; }       /* menu disembunyikan di layar kecil */
+  .hero { padding: 32px 18px; }
+  .card { padding: 19px; }
+  .risk-grid { gap: 8px; }
+  .risk-card { padding: 14px 5px; }
+  .risk-card h3 { font-size: 12px; }
+  .risk-card p, .risk-card .range { font-size: 10px; }
+  .steps, .tips-grid, .category-grid { grid-template-columns: 1fr; }
+  .button-row { flex-direction: column; }
+}
+
+/* =========================================================
+   10. BACKGROUND BAGIAN TENGAH (area analisis)
+   Gambar digambar pada lapisan di belakang panel, jadi posisi
+   dan ukuran panel tidak berubah.
+   ========================================================= */
+html, body { overflow-x: clip; }   /* cegah scroll ke samping */
+
+#analisis { position: relative; }
+
+#analisis::before {
+  --middle-overlay: 0.5;           /* kegelapan gambar: 0 sampai 1 */
+  content: "";
+  position: absolute;
+  z-index: -1;                     /* selalu di belakang panel dan teks */
+  top: -57px;                      /* menyambung dengan bawah hero */
+  bottom: -160px;
+  left: 50%;
+  width: 100vw;                    /* selebar layar, bukan selebar panel */
+  transform: translateX(-50%);
+  background-image:
+    linear-gradient(to bottom, var(--background) 0%, transparent 30%, transparent 65%, var(--background) 100%),
+    linear-gradient(rgba(0, 0, 0, var(--middle-overlay)), rgba(0, 0, 0, var(--middle-overlay))),
+    url("images/middle-space.jpg");
+  background-size: cover;
+  background-position: center;
+}

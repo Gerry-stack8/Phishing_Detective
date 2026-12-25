@@ -1,0 +1,11 @@
+kode,waktu,sumber,skenario,pesan,skor,kategori
+P01,2026-12-19 22:44:00,web,BEBAS,"Besok kuliah Algoritma dimulai jam 10, ruangannya pindah ke lab 2 ya.",0,AMAN
+P02,2026-12-19 22:44:15,web,BEBAS,PERHATIAN! Rekening diblokir. Segera verifikasi akun lewat bit.ly/cek-rekening dan kirim OTP Anda.,95,BERBAHAYA
+P03,2026-12-19 22:44:27,web,BEBAS,Selamat! Anda pemenang undian berhadiah motor. Klik link berikut dan isi formulir untuk klaim hadiah.,100,BERBAHAYA
+P04,2026-12-19 22:44:42,web,BEBAS,Semua file kantor terenkripsi. Bayar tebusan agar kunci dekripsi diberikan.,95,BERBAHAYA
+P05,2026-12-19 22:45:17,web,BEBAS,Dari admin sistem: mohon kirim password akun Anda segera untuk pembaruan server.,35,WASPADA
+P06,2026-12-19 22:45:32,web,BEBAS,Paket Anda sudah dikirim kurir dan diperkirakan sampai besok siang.,0,AMAN
+P07,2026-12-19 22:45:43,web,BEBAS,Darurat! Unduh aplikasi bank terbaru lewat s.id/bankbaru supaya akun tidak diblokir.,45,WASPADA
+P08,2026-12-19 22:45:53,web,BEBAS,"Malam ini ada acara makan bersama kelas, mau ikut?",0,AMAN
+P09,2026-12-19 22:46:02,web,BEBAS,Data Anda akan dipublikasikan kalau tebusan tidak dibayar dalam 24 jam.,50,WASPADA
+P10,2026-12-19 22:46:13,web,BEBAS,"SEGERA kirim kata sandi dan kode verifikasi, rekening anda diblokir",75,BERBAHAYA

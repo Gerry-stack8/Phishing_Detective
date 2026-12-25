@@ -1,0 +1,10 @@
+[
+  {"id": 1, "judul": "Pesan normal: jadwal kuliah", "pesan": "Halo, jadwal kuliah besok dimajukan jam 8 pagi ya."},
+  {"id": 2, "judul": "Phishing: rekening terblokir", "pesan": "URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda."},
+  {"id": 3, "judul": "Phishing: undian hadiah", "pesan": "Selamat! Anda pemenang undian hadiah 50 juta. Klik link berikut untuk klaim bonus."},
+  {"id": 4, "judul": "Ransomware: data terenkripsi", "pesan": "Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan."},
+  {"id": 5, "judul": "Social engineering: pihak admin palsu", "pesan": "Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server."},
+  {"id": 6, "judul": "Pesan normal: pengiriman paket", "pesan": "Paket belanja Anda sedang dalam shipping dan tiba besok."},
+  {"id": 7, "judul": "Phishing: unduh aplikasi palsu", "pesan": "Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci."},
+  {"id": 8, "judul": "Pesan normal: ajakan makan", "pesan": "Nanti sore makan bareng di kantin, mau ikut?"}
+]

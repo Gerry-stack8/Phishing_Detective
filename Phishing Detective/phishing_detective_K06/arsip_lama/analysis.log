@@ -1,0 +1,8 @@
+[2026-12-11 21:39:07] Msg: 'Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.' | Score: 100 | Status: BERBAHAYA (High Risk Phishing / Ransomware)
+[2026-12-11 15:21:52] Msg: 'Selamat! Anda pemenang undian hadiah 50 juta. Klik link berikut untuk klaim bonus.' | Score: 100 | Status: BERBAHAYA (High Risk Phishing / Ransomware)
+[2026-12-11 15:32:55] Msg: 'Selamat! Anda pemenang. Klik link berikut untuk klaim bonus.' | Score: 100 | Status: BERBAHAYA (High Risk Phishing / Ransomware)
+[2026-12-11 15:33:01] Msg: 'S' | Score: 10 | Status: AMAN (Low Risk)
+[2026-12-11 15:33:07] Msg: 'Sus' | Score: 10 | Status: AMAN (Low Risk)
+[2026-12-11 15:33:07] Msg: 'Sus' | Score: 10 | Status: AMAN (Low Risk)
+[2026-12-11 15:33:12] Msg: 'selamat' | Score: 10 | Status: AMAN (Low Risk)
+[2026-12-11 15:33:20] Msg: 'selamat klik link ini' | Score: 65 | Status: BERBAHAYA (High Risk Phishing / Ransomware)

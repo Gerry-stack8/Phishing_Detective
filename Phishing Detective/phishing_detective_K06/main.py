@@ -1,0 +1,168 @@
+"""Program utama Phishing Detective berbasis terminal (CLI).
+
+Alur program (sesuai panduan dosen):
+    scenario  -> pesan dummy dibaca dari scenarios.json (atau diketik sendiri)
+    decision  -> pengguna memilih / mengetik pesan yang mau diperiksa
+    indicator -> Skenario.py mencari frasa mencurigakan di dalam pesan
+    algorithm -> bobot frasa dijumlahkan menjadi skor, lalu jadi status
+    feedback  -> skor, status, alasan, dan rekomendasi ditampilkan
+"""
+
+import json
+import os
+
+# analisis_detail() adalah fungsi di Skenario.py yang menghitung skor.
+from Skenario import analisis_detail
+# Fungsi log (kode pseudonim + hasil.csv) ada di log_hasil.py, dipakai bersama web.
+from log_hasil import baca_riwayat, buat_kode_pengguna, tulis_hasil
+
+# Lokasi file dibuat relatif terhadap folder program ini, supaya program
+# tetap jalan walaupun dijalankan dari folder lain.
+FOLDER_PROGRAM = os.path.dirname(os.path.abspath(__file__))
+FILE_SKENARIO = os.path.join(FOLDER_PROGRAM, "scenarios.json")
+
+
+# ----------------------------------------------------------------------
+# 1. SKENARIO
+# ----------------------------------------------------------------------
+def baca_skenario():
+    """Membaca daftar pesan dummy dari scenarios.json.
+
+    Hasilnya berupa list, misalnya:
+    [{"id": 1, "judul": "Pesan normal", "pesan": "Halo ..."}, ...]
+    Kalau file hilang atau rusak, kembalikan list kosong (program tidak crash).
+    """
+    try:
+        with open(FILE_SKENARIO, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        print("File scenarios.json tidak ditemukan.")
+    except json.JSONDecodeError:
+        print("Isi scenarios.json rusak (format JSON salah).")
+    return []
+
+
+def baca_pilihan(teks, jumlah):
+    """Mengubah ketikan pengguna menjadi nomor yang valid (1 sampai jumlah).
+
+    Kalau tidak valid (kosong, huruf, atau di luar rentang), muncul ValueError.
+    """
+    teks = teks.strip()
+    if not teks.isdigit() or not 1 <= int(teks) <= jumlah:
+        raise ValueError(f"pilih nomor 1-{jumlah}")
+    return int(teks)
+
+
+# ----------------------------------------------------------------------
+# 2. FEEDBACK
+# ----------------------------------------------------------------------
+def tampilkan_feedback(hasil):
+    """Menampilkan skor, status, alasan, dan rekomendasi ke terminal."""
+    print("\n" + "=" * 55)
+    print("HASIL ANALISIS")
+    print("=" * 55)
+    print(f"Skor risiko : {hasil['skor']}/100")
+    print(f"Status      : {hasil['status']}")
+
+    print("\nAlasan (indikator yang ditemukan):")
+    if not hasil["alasan"]:
+        print("  - Tidak ada indikator yang ditemukan.")
+    for item in hasil["alasan"]:
+        print(f"  - {item['kata_kunci']} (+{item['bobot']}) [{item['kategori']}]")
+
+    print("\nRekomendasi:")
+    print(f"  {hasil['rekomendasi']}")
+    print("=" * 55)
+
+
+# ----------------------------------------------------------------------
+# 3. LOG HASIL (hasil.csv, anonim) -> fungsi ada di log_hasil.py
+# ----------------------------------------------------------------------
+def tampilkan_riwayat():
+    """Menampilkan maksimal 10 baris terakhir dari hasil.csv."""
+    baris_riwayat = baca_riwayat(10)
+    if not baris_riwayat:
+        print("Belum ada riwayat analisis.")
+        return
+
+    print("\nRIWAYAT ANALISIS (maksimal 10 terakhir)")
+    print("  kode,waktu,sumber,skenario,skor,kategori")
+    for baris in baris_riwayat:
+        print("  " + baris)
+
+
+# ----------------------------------------------------------------------
+# 4. PROSES UTAMA
+# ----------------------------------------------------------------------
+def proses_pesan(pesan, id_skenario, kode):
+    """Memeriksa satu pesan, menampilkan feedback, lalu mencatat hasilnya."""
+    if not pesan.strip():
+        print("Pesan masih kosong. Silakan coba lagi.")
+        return
+
+    hasil = analisis_detail(pesan)
+    tampilkan_feedback(hasil)
+    tulis_hasil(kode, "terminal", id_skenario, pesan, hasil)
+    print(f"Hasil dicatat di hasil.csv dengan kode {kode} (pesan simulasi ikut dicatat).")
+
+
+def pilih_skenario(kode):
+    """Menampilkan daftar skenario, meminta nomor, lalu memprosesnya."""
+    daftar = baca_skenario()
+    if not daftar:
+        return
+
+    print("\nDAFTAR SKENARIO (semua pesan hanya simulasi)")
+    for nomor, skenario in enumerate(daftar, start=1):
+        print(f"  {nomor}. {skenario['judul']}")
+
+    try:
+        nomor = baca_pilihan(input("Pilih nomor skenario: "), len(daftar))
+    except ValueError as error:
+        print(f"Pilihan tidak valid: {error}")
+        return
+
+    skenario = daftar[nomor - 1]
+    print(f"\nPesan: {skenario['pesan']}")
+    proses_pesan(skenario["pesan"], f"S{skenario['id']}", kode)
+
+
+def tampilkan_menu():
+    """Menampilkan pilihan menu utama."""
+    print("\nMenu:")
+    print("[1] Pilih skenario pesan (dari scenarios.json)")
+    print("[2] Ketik pesan simulasi sendiri")
+    print("[3] Lihat riwayat hasil")
+    print("[0] Keluar")
+
+
+def main():
+    """Menjalankan program sampai pengguna memilih keluar."""
+    kode = buat_kode_pengguna()  # satu kode untuk satu kali program dijalankan
+
+    print("=== PHISHING DETECTIVE ===")
+    print("PERINGATAN: Gunakan pesan SIMULASI saja.")
+    print("Jangan masukkan password, OTP, PIN, atau data pribadi asli.")
+    print(f"Kode pengguna kamu: {kode}")
+
+    while True:
+        tampilkan_menu()
+        pilihan = input("Pilih menu: ").strip()
+
+        if pilihan == "1":
+            pilih_skenario(kode)
+        elif pilihan == "2":
+            pesan = input("Masukkan teks pesan simulasi: ")
+            proses_pesan(pesan, "BEBAS", kode)
+        elif pilihan == "3":
+            tampilkan_riwayat()
+        elif pilihan == "0":
+            print("Terima kasih. Tetap waspada!")
+            break
+        else:
+            print("Pilihan tidak valid. Silakan pilih kembali.")
+
+
+# Bagian ini menjalankan main() hanya saat file dibuka langsung (python main.py).
+if __name__ == "__main__":
+    main()
