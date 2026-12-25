@@ -21,7 +21,7 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, .35);
 
   /* Wallpaper hero */
-  --wallpaper: url("images/space-wallpaper.jpg");
+  --wallpaper: url("images/HeaderImage.jpeg");
   --overlay-opacity: 0.55;   /* 0 = tanpa gelap, 1 = hitam penuh */
   --nav-height: 73px;
 
