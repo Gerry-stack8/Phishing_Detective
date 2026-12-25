@@ -107,10 +107,10 @@ section { margin-top: 30px; }
   min-height: calc(100svh - var(--nav-height));  /* lebih pas di browser HP */
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  text-align: center;
-  padding: 40px 20px;
+  text-align: left;
+  padding: 40px 8% 40px 20px;
   background-image:
     linear-gradient(to bottom, transparent 75%, var(--background)),
     linear-gradient(rgba(0, 0, 0, var(--overlay-opacity)), rgba(0, 0, 0, var(--overlay-opacity))),
@@ -365,6 +365,10 @@ footer {
   .risk-card p, .risk-card .range { font-size: 10px; }
   .steps, .tips-grid, .category-grid { grid-template-columns: 1fr; }
   .button-row { flex-direction: column; }
+}
+
+@media (max-width: 700px) {
+  .hero { align-items: center; text-align: center; padding: 32px 18px; }
 }
 
 /* =========================================================
