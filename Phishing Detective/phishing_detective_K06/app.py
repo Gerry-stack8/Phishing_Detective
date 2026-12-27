@@ -9,7 +9,7 @@ Tampilan TIDAK ada di sini. Tampilan ada di:
     static/script.js      -> perilaku tombol dan komunikasi dengan server
 
 Cara menjalankan:
-    pip install flask
+    pip install -r requirements.txt
     python app.py
 Lalu buka http://127.0.0.1:5000 di browser.
 """
@@ -22,10 +22,12 @@ from Skenario import INDIKATOR, analisis_detail
 from main import baca_skenario
 # Log anonim yang sama dengan versi terminal (hasil.csv).
 from log_hasil import buat_kode_pengguna, kode_valid, tulis_hasil
+# Database untuk menyimpan hasil deteksi ke PostgreSQL (opsional).
+from database import simpan_hasil
 
 app = Flask(__name__)
 
-BATAS_PANJANG_PESAN = 1000   # sama dengan maxlength di textarea
+BATAS_PANJANG_PESAN = 5000   # sama dengan maxlength di textarea
 
 
 @app.route("/")
@@ -69,6 +71,17 @@ def analisis():
 
     # Inilah inti proyek: Skenario.py menghitung skor dan status.
     hasil = analisis_detail(pesan)
+    # Simpan ke database PostgreSQL (opsional). Kalau gagal, analisis tetap jalan.
+    try:
+        simpan_hasil(hasil)
+        app.logger.info("Tersimpan ke database")
+    except RuntimeError as error:
+        # Pesan buatan sendiri dari database.py, aman ditampilkan.
+        app.logger.warning("Database dilewati: %s", error)
+    except Exception as error:
+        # Hanya jenis error yang dicatat, supaya kredensial tidak ikut tercetak.
+        app.logger.warning("Gagal menyimpan ke database (%s, kode %s)",
+                           type(error).__name__, getattr(error, "pgcode", None))
 
     # Daftar semua kategori ikut dikirim supaya tampilan bisa menandai
     # kategori yang "ditemukan" dan "tidak ditemukan".

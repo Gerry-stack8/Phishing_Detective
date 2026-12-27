@@ -18,12 +18,12 @@ const resultCard = document.getElementById("resultCard");
 const formError = document.getElementById("formError");
 const charCount = document.getElementById("charCount");
 
-// Pasangan status dari Python -> nama kelas CSS dan warna progress bar.
+// Pasangan status dari Python -> nama kelas CSS dan warna diagram donat.
 // (kelas safe/warning/danger sudah ada di style.css)
 const TAMPILAN_STATUS = {
-  AMAN:      { kelas: "safe",    warna: "#15803d" },
-  WASPADA:   { kelas: "warning", warna: "#b45309" },
-  BERBAHAYA: { kelas: "danger",  warna: "#b91c1c" }
+  AMAN:      { kelas: "safe",    warna: "#24B987" },
+  WASPADA:   { kelas: "warning", warna: "#E9AD43" },
+  BERBAHAYA: { kelas: "danger",  warna: "#EF5350" }
 };
 
 // Kode pseudonim pengguna (P01, P02, ...) dari server. Disimpan di sessionStorage
@@ -81,7 +81,7 @@ function highlight(text, phrases) {
 }
 
 function updateCount() {
-  charCount.textContent = messageInput.value.length + " / 1000";
+  charCount.textContent = messageInput.value.length + " / 5000";
 }
 
 // 3. MENAMPILKAN HASIL DARI PYTHON ----------------------------------------
@@ -98,11 +98,14 @@ function showResult(pesan, data) {
   const phrases = data.alasan.map(function (item) { return item.kata_kunci; });
   document.getElementById("checkedMessage").innerHTML = highlight(pesan, phrases);
 
-  // Skor dan progress bar
-  document.getElementById("scoreText").innerHTML = data.skor + " <small>/ 100</small>";
-  const bar = document.getElementById("progressBar");
-  bar.style.width = data.skor + "%";
-  bar.style.background = tampilan.warna;
+  // Skor dan diagram donat
+  document.getElementById("scoreText").textContent = data.skor;
+  const donut = document.getElementById("riskDonut");
+  donut.style.setProperty("--skor", data.skor);
+  donut.style.setProperty("--warna", tampilan.warna);
+  document.querySelectorAll("#riskLegend li").forEach(function (item) {
+    item.classList.toggle("aktif", item.dataset.status === data.status);
+  });
 
   // Jika jumlah bobot melebihi 100, beri tahu bahwa skornya dibatasi
   const capNote = document.getElementById("capNote");
@@ -159,8 +162,10 @@ async function analyzeMessage(pesan) {
     }
     showResult(pesan, data);
   } catch (error) {
-    // Terjadi jika server Flask tidak berjalan
-    formError.textContent = "Tidak bisa terhubung ke server. Pastikan app.py sedang berjalan.";
+  console.error("Kesalahan komunikasi:", error);
+
+  formError.textContent =
+    "Terjadi kesalahan saat menghubungi server: " + error.message;
   } finally {
     analyzeButton.disabled = false;
     analyzeButton.textContent = "Analisis Pesan";

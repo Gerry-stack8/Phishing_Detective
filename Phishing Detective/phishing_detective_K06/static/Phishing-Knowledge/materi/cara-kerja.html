@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomi Serangan Phishing: Memahami Siklus dari Umpan hingga Penyalahgunaan Data | Phishing Knowledge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="kepala"><div class="wadah">
+  <a class="merek" href="../index.html">Phishing Knowledge<small>Digital Security Research &amp; Learning Portal</small></a>
+  <nav><a href="../index.html">Beranda</a><a href="../index.html#materi">Materi</a><a href="../index.html#tentang">Tentang</a></nav>
+</div></header>
+<main class="artikel">
+  <div class="remah"><a href="../index.html">Beranda</a> / <a href="../index.html#materi">Mekanisme Phishing</a> / Anatomi Serangan Phishing: Memahami Siklus dari Umpan hingga Penyalahgunaan Data</div>
+  <span class="label">Mekanisme Phishing · Tingkat Menengah</span>
+  <h1>Anatomi Serangan Phishing: Memahami Siklus dari Umpan hingga Penyalahgunaan Data</h1>
+  <p class="abstrak">Penjelasan konseptual mengenai tahapan umum terjadinya phishing, peran pelaku, korban, dan layanan digital, serta bagaimana informasi korban dapat disalahgunakan. Artikel ini berorientasi pada pemahaman dan pertahanan, bukan panduan melakukan serangan.</p>
+  <div class="kotak"><h2>Daftar Isi</h2><ol id="daftar-isi"></ol></div>
+  <div id="isi">
+<p class="referensi">Disusun dengan 16 rujukan. <a href="#referensi">Lihat daftar referensi</a>.</p>
+
+<h2 id="pendahuluan">Pendahuluan</h2>
+<p>Untuk dapat bertahan, kita perlu memahami bagaimana serangan berlangsung. Panduan bersama CISA, NSA, FBI, dan MS-ISAC menyebut phishing sebagai <strong>fase pertama siklus serangan</strong>, sehingga memutus phishing sejak awal dapat menghentikan seluruh rangkaian serangan <a href="#ref-1">[1]</a>. Tinjauan akademik Alkhalil dkk. (2021) juga menyusun “anatomi” phishing untuk membantu memahami tahapan serangan dan titik-titik pertahanannya <a href="#ref-2">[2]</a>.</p>
+<blockquote>
+<p><strong>Catatan etis:</strong> Artikel ini sengaja disusun pada tingkat konseptual. Tujuannya adalah membantu pembaca mengenali di tahap mana serangan dapat dihentikan, bukan menjelaskan cara melakukannya.</p>
+</blockquote>
+<h2 id="gambaran-umum-tahapan-phishing">1. Gambaran Umum Tahapan Phishing</h2>
+<!-- SLOT GAMBAR (16:9): Diagram alur umum terjadinya phishing -->
+<figure><div class="slot rasio-169" data-file="ilustrasi-alur-phishing.jpg"><img src="../assets/images/ilustrasi-alur-phishing.jpg" alt="Diagram alur umum terjadinya phishing"></div><figcaption>Diagram alur umum terjadinya phishing</figcaption></figure>
+
+<p>Secara umum, serangan phishing dapat dipahami dalam enam tahap. Pada setiap tahap, terdapat peluang bagi korban maupun penyedia layanan untuk menghentikannya.</p>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tahap</th>
+<th>Apa yang terjadi (konseptual)</th>
+<th>Titik pertahanan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Pengintaian</strong></td>
+<td>Pelaku mengumpulkan informasi tentang target, misalnya dari media sosial, situs perusahaan, atau data yang bocor <a href="#ref-3">[3]</a><a href="#ref-4">[4]</a>.</td>
+<td>Membatasi informasi pribadi yang dipublikasikan.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Persiapan umpan</strong></td>
+<td>Pelaku menyiapkan cerita, identitas palsu, dan sarana seperti situs tiruan atau akun palsu <a href="#ref-2">[2]</a>.</td>
+<td>Penyedia layanan menurunkan domain dan akun palsu.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Pengiriman</strong></td>
+<td>Umpan dikirim melalui email, SMS, chat, telepon, media sosial, atau kode QR <a href="#ref-3">[3]</a>.</td>
+<td>Filter spam, autentikasi email, pelaporan pesan.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Interaksi korban</strong></td>
+<td>Korban terbujuk untuk mengklik, membuka lampiran, memindai QR, menelepon balik, atau memberikan data <a href="#ref-3">[3]</a>.</td>
+<td><strong>Kewaspadaan pengguna</strong>: berhenti dan verifikasi.</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Eksploitasi</strong></td>
+<td>Pelaku memanfaatkan data atau akses yang diperoleh, misalnya login ke akun korban atau menjalankan malware <a href="#ref-3">[3]</a>.</td>
+<td>Autentikasi multifaktor tahan phishing, deteksi login mencurigakan.</td>
+</tr>
+<tr class="even">
+<td><strong>6. Monetisasi atau serangan lanjutan</strong></td>
+<td>Data dijual, uang dicuri, atau akses digunakan untuk menyerang pihak lain <a href="#ref-5">[5]</a>.</td>
+<td>Pemantauan transaksi, respons insiden, pelaporan cepat.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="penjelasan-tiap-tahap">Penjelasan tiap tahap</h3>
+<p><strong>Tahap 1 – Pengintaian.</strong> Dalam kerangka MITRE ATT&amp;CK, aktivitas mengumpulkan informasi sebelum serangan termasuk taktik <em>Reconnaissance</em>. Bahkan phishing pun dapat digunakan pada tahap ini untuk “memancing” informasi (teknik T1598, <em>Phishing for Information</em>) <a href="#ref-4">[4]</a>. Advisori CISA tentang kelompok Scattered Spider mencatat bahwa pelaku memanfaatkan informasi pribadi dari media sosial dan sumber terbuka untuk memperkuat upaya rekayasa sosialnya <a href="#ref-6">[6]</a>.</p>
+<p><strong>Tahap 2 – Persiapan umpan.</strong> Pelaku memilih “cerita” yang relevan, seperti tagihan, paket, keamanan akun, atau tawaran kerja, serta identitas yang akan ditiru. Semakin sesuai cerita dengan konteks korban, semakin tinggi peluang keberhasilannya. NIST Phish Scale menyebut hal ini sebagai <em>premise alignment</em> atau kesesuaian premis <a href="#ref-7">[7]</a>.</p>
+<p><strong>Tahap 3 – Pengiriman.</strong> MITRE ATT&amp;CK mencatat beragam cara pengiriman: email berisi lampiran atau tautan, layanan pihak ketiga seperti media sosial, undangan kalender, pemalsuan identitas pengirim, hingga penyisipan ke utas email yang sudah ada (<em>thread hijacking</em>) <a href="#ref-3">[3]</a>.</p>
+<p><strong>Tahap 4 – Interaksi korban.</strong> Tahap ini merupakan <strong>titik kritis</strong>. Serangan baru berhasil jika korban mengambil tindakan. Dalam istilah MITRE, banyak serangan bergantung pada <em>User Execution</em>, yaitu tindakan pengguna seperti membuka file atau mengklik tautan <a href="#ref-8">[8]</a>.</p>
+<p><strong>Tahap 5 – Eksploitasi.</strong> Jika korban memasukkan kredensial di situs palsu, pelaku dapat menggunakannya untuk login. Laporan NYDFS tentang peretasan Twitter tahun 2020 menggambarkan bagaimana kredensial yang dimasukkan karyawan ke situs palsu <strong>langsung dimasukkan pelaku ke situs asli</strong>, sehingga memicu notifikasi MFA yang kemudian disetujui sebagian karyawan <a href="#ref-9">[9]</a>. Hal ini menunjukkan bahwa MFA berbasis kode atau notifikasi biasa masih dapat dikelabui, sehingga MFA tahan phishing direkomendasikan <a href="#ref-10">[10]</a>.</p>
+<p><strong>Tahap 6 – Monetisasi.</strong> Akses yang diperoleh dapat dimanfaatkan untuk mencuri uang, menjual data, memeras korban, atau menyebarkan phishing lanjutan dari akun korban.</p>
+<h2 id="peran-pelaku-korban-dan-layanan-digital">2. Peran Pelaku, Korban, dan Layanan Digital</h2>
+<h3 id="pelaku">2.1 Pelaku</h3>
+<p>Pelaku phishing sangat beragam, mulai dari penipu perorangan, sindikat kejahatan terorganisasi, hingga aktor yang didukung negara. Contohnya, Departemen Kehakiman AS mendakwa 12 perwira intelijen militer Rusia yang menggunakan spearphishing terhadap tim kampanye presiden AS pada 2016 <a href="#ref-11">[11]</a>. Pelaku juga dapat bekerja secara berjejaring dengan pembagian peran, misalnya pembuat situs palsu, pengirim pesan, dan pihak yang mencairkan uang.</p>
+<h3 id="korban">2.2 Korban</h3>
+<p>Korban dapat berupa individu (nasabah bank, pengguna media sosial, pembeli daring) maupun organisasi (melalui karyawannya). Menurut laporan IC3 FBI 2024, kelompok usia <strong>60 tahun ke atas</strong> melaporkan kerugian terbesar dan jumlah pengaduan terbanyak <a href="#ref-12">[12]</a>. Perlu ditegaskan bahwa <strong>korban bukan pihak yang “bodoh”</strong>. NYDFS tidak menemukan bukti bahwa karyawan Twitter sengaja membantu pelaku; mereka dikelabui menggunakan informasi pribadi yang membuat pelaku tampak sah <a href="#ref-9">[9]</a>.</p>
+<h3 id="layanan-digital">2.3 Layanan digital</h3>
+<p>Layanan digital memiliki peran ganda:</p>
+<ul>
+<li><strong>Disalahgunakan sebagai sarana:</strong> layanan email, SMS, aplikasi pesan, hosting situs, pemendek tautan, dan media sosial dapat dipakai untuk mengirim umpan. MITRE mencatat layanan pihak ketiga sering memiliki kebijakan keamanan yang lebih longgar dibandingkan email perusahaan <a href="#ref-13">[13]</a>.</li>
+<li><strong>Menjadi target peniruan:</strong> merek bank, e-commerce, dan layanan pembayaran paling sering ditiru. APWG mencatat sektor pembayaran daring dan perbankan menyumbang <strong>30,9 persen</strong> dari seluruh serangan phishing pada kuartal I 2025 <a href="#ref-14">[14]</a>.</li>
+<li><strong>Menjadi garis pertahanan:</strong> penyedia layanan dapat memblokir pesan, menurunkan situs palsu, dan mendeteksi login mencurigakan. Twilio, misalnya, melaporkan bekerja sama dengan operator seluler dan penyedia hosting untuk menghentikan pesan dan URL berbahaya dalam insiden smishing tahun 2022 <a href="#ref-15">[15]</a>.</li>
+</ul>
+<h2 id="bagaimana-informasi-korban-dapat-disalahgunakan">3. Bagaimana Informasi Korban Dapat Disalahgunakan</h2>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Informasi yang dicuri</th>
+<th>Contoh penyalahgunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kata sandi email</td>
+<td>Mengatur ulang kata sandi akun lain, membaca korespondensi, mengirim phishing ke kontak korban</td>
+</tr>
+<tr class="even">
+<td>Kredensial m-banking, PIN, OTP</td>
+<td>Transfer dana tanpa izin; BSSN mencatat aplikasi .apk palsu dapat membaca token SMS-banking <a href="#ref-16">[16]</a></td>
+</tr>
+<tr class="odd">
+<td>Data identitas (KTP, tanggal lahir)</td>
+<td>Pencurian identitas, pengajuan pinjaman atau pembukaan akun atas nama korban</td>
+</tr>
+<tr class="even">
+<td>Akun media sosial</td>
+<td>Menipu teman korban, menyebarkan penipuan, memeras pemilik akun</td>
+</tr>
+<tr class="odd">
+<td>Akun kerja/korporat</td>
+<td>Akses awal ke jaringan perusahaan, pencurian data, pemasangan ransomware <a href="#ref-6">[6]</a></td>
+</tr>
+<tr class="even">
+<td>Nomor telepon</td>
+<td>Upaya pengambilalihan nomor (SIM swap) untuk menerima kode OTP <a href="#ref-6">[6]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Informasi yang tampak sepele, seperti nama atasan atau jadwal liburan, juga dapat digunakan untuk menyusun serangan yang lebih meyakinkan di kemudian hari.</p>
+<h2 id="contoh-ilustrasi-alur-konseptual">Contoh Ilustrasi Alur (Konseptual)</h2>
+<ol type="1">
+<li>Pelaku melihat unggahan publik seorang karyawan tentang tempat kerjanya.</li>
+<li>Pelaku menyiapkan pesan yang mengatasnamakan “tim IT” perusahaan tersebut.</li>
+<li>Pesan dikirim melalui SMS dengan alasan “pembaruan keamanan akun”.</li>
+<li>Karyawan mengklik tautan dan memasukkan kredensialnya di halaman palsu.</li>
+<li>Pelaku memakai kredensial tersebut untuk login ke sistem perusahaan.</li>
+<li>Akses tersebut digunakan untuk mencuri data.</li>
+</ol>
+<p><strong>Di mana rantai ini bisa diputus?</strong> Pada langkah 1 (membatasi informasi publik), langkah 3 (filter SMS dan pelaporan), langkah 4 (verifikasi melalui kanal resmi), dan langkah 5 (MFA tahan phishing seperti kunci keamanan atau passkey) <a href="#ref-10">[10]</a>.</p>
+<h2 id="kesimpulan">Kesimpulan</h2>
+<p>Phishing merupakan proses bertahap, bukan peristiwa tunggal. Pelaku mengumpulkan informasi, menyiapkan umpan, mengirimkannya, menunggu interaksi korban, lalu mengeksploitasi dan memonetisasi hasilnya. Setiap tahap memiliki titik pertahanan. Tahap interaksi korban merupakan titik paling menentukan, tetapi pertahanan berlapis dari penyedia layanan dan organisasi tetap diperlukan karena manusia dapat melakukan kesalahan.</p>
+
+<div class="kotak"><h2 id="poin-penting">Poin Penting</h2><ol type="1">
+<li>Phishing adalah fase pertama siklus serangan; memutusnya sejak awal dapat mencegah dampak lanjutan <a href="#ref-1">[1]</a>.</li>
+<li>Tahapan umum phishing meliputi pengintaian, persiapan, pengiriman, interaksi korban, eksploitasi, dan monetisasi <a href="#ref-2">[2]</a><a href="#ref-3">[3]</a>.</li>
+<li>Korban sering dikelabui dengan informasi pribadi yang membuat pelaku tampak sah, bukan karena kurang cerdas <a href="#ref-9">[9]</a>.</li>
+<li>Layanan digital dapat disalahgunakan, ditiru, sekaligus menjadi garis pertahanan <a href="#ref-13">[13]</a><a href="#ref-14">[14]</a><a href="#ref-15">[15]</a>.</li>
+<li>Data yang dicuri dapat dipakai untuk pengambilalihan akun, pencurian dana, pencurian identitas, hingga serangan terhadap organisasi <a href="#ref-6">[6]</a><a href="#ref-16">[16]</a>.</li>
+</ol>
+</div>
+<h2 id="referensi">Referensi</h2>
+<ol class="referensi">
+<li id="ref-1">CISA, NSA, FBI, &amp; MS-ISAC. (2023). <em>Phishing Guidance: Stopping the Attack Cycle at Phase One</em>. <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" class="uri">https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one</a></li>
+<li id="ref-2">Alkhalil, Z., Hewage, C., Nawaf, L., &amp; Khan, I. (2021). <em>Phishing Attacks: A Recent Comprehensive Study and a New Anatomy</em>. Frontiers in Computer Science, 3. <a href="https://doi.org/10.3389/fcomp.2021.563060" class="uri">https://doi.org/10.3389/fcomp.2021.563060</a></li>
+<li id="ref-3">MITRE Corporation. (diakses 2026). <em>Phishing, Technique T1566</em>. MITRE ATT&amp;CK. <a href="https://attack.mitre.org/techniques/T1566/" class="uri">https://attack.mitre.org/techniques/T1566/</a></li>
+<li id="ref-4">MITRE Corporation. (diakses 2026). <em>Phishing for Information, Technique T1598</em>. MITRE ATT&amp;CK. <a href="https://attack.mitre.org/techniques/T1598/" class="uri">https://attack.mitre.org/techniques/T1598/</a></li>
+<li id="ref-5">INTERPOL. (diakses 2026). <em>Social engineering scams</em>. <a href="https://www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams" class="uri">https://www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams</a></li>
+<li id="ref-6">CISA, FBI, dkk. (2023, diperbarui 2025). <em>Scattered Spider (Cybersecurity Advisory AA23-320A)</em>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" class="uri">https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a</a></li>
+<li id="ref-7">NIST. (2020). <em>The Phish Scale: NIST-Developed Method Helps IT Staff See Why Users Click on Fraudulent Emails</em>. <a href="https://www.nist.gov/news-events/news/2020/09/phish-scale-nist-developed-method-helps-it-staff-see-why-users-click" class="uri">https://www.nist.gov/news-events/news/2020/09/phish-scale-nist-developed-method-helps-it-staff-see-why-users-click</a></li>
+<li id="ref-8">MITRE Corporation. (diakses 2026). <em>User Execution, Technique T1204</em>. MITRE ATT&amp;CK. <a href="https://attack.mitre.org/techniques/T1204/" class="uri">https://attack.mitre.org/techniques/T1204/</a></li>
+<li id="ref-9">New York State Department of Financial Services. (2020). <em>Twitter Investigation Report</em>. <a href="https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf" class="uri">https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf</a></li>
+<li id="ref-10">CISA. (2022). <em>Implementing Phishing-Resistant MFA (Fact Sheet)</em>. <a href="https://www.cisa.gov/sites/default/files/2023-01/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" class="uri">https://www.cisa.gov/sites/default/files/2023-01/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf</a></li>
+<li id="ref-11">U.S. Department of Justice. (2018). <em>Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election</em>. <a href="https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election" class="uri">https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election</a></li>
+<li id="ref-12">Federal Bureau of Investigation. (2025). <em>Internet Crime Report 2024</em>. <a href="https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf" class="uri">https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf</a></li>
+<li id="ref-13">MITRE Corporation. (diakses 2026). <em>Phishing: Spearphishing via Service, Sub-technique T1566.003</em>. <a href="https://attack.mitre.org/techniques/T1566/003/" class="uri">https://attack.mitre.org/techniques/T1566/003/</a></li>
+<li id="ref-14">Anti-Phishing Working Group (APWG). (2025). <em>Phishing Activity Trends Report, 1st Quarter 2025</em>. <a href="https://apwg.org/trendsreports/" class="uri">https://apwg.org/trendsreports/</a></li>
+<li id="ref-15">Twilio. (2022). <em>Incident Report: Employee and Customer Account Compromise</em>. <a href="https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack" class="uri">https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack</a></li>
+<li id="ref-16">Badan Siber dan Sandi Negara (BSSN). (diakses 2026). <em>Imbauan Keamanan Modus Penipuan Menggunakan Undangan Pernikahan Elektronik .APK</em>. <a href="https://www.bssn.go.id/imbauan-keamanan-modus-penipuan-menggunakan-undangan-pernikahan-elektronik-apk/" class="uri">https://www.bssn.go.id/imbauan-keamanan-modus-penipuan-menggunakan-undangan-pernikahan-elektronik-apk/</a></li>
+</ol>
+
+  </div>
+  <div class="lanjut" id="lanjut"></div>
+  <p><a href="../index.html">Kembali ke halaman utama</a></p>
+</main>
+<footer class="kaki"><div class="wadah"><b>Phishing Knowledge</b><br>Portal edukasi dan dokumentasi keamanan digital.<br>&copy; 2026 Phishing Knowledge</div></footer>
+<script src="../js/data-materi.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

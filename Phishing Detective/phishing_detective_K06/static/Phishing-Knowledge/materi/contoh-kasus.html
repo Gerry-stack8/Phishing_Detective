@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar dari Insiden Nyata: Studi Kasus Phishing di Dunia dan Indonesia | Phishing Knowledge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="kepala"><div class="wadah">
+  <a class="merek" href="../index.html">Phishing Knowledge<small>Digital Security Research &amp; Learning Portal</small></a>
+  <nav><a href="../index.html">Beranda</a><a href="../index.html#materi">Materi</a><a href="../index.html#tentang">Tentang</a></nav>
+</div></header>
+<main class="artikel">
+  <div class="remah"><a href="../index.html">Beranda</a> / <a href="../index.html#materi">Analisis dan Studi Kasus</a> / Belajar dari Insiden Nyata: Studi Kasus Phishing di Dunia dan Indonesia</div>
+  <span class="label">Analisis dan Studi Kasus · Tingkat Lanjutan</span>
+  <h1>Belajar dari Insiden Nyata: Studi Kasus Phishing di Dunia dan Indonesia</h1>
+  <p class="abstrak">Analisis lima kasus phishing terdokumentasi, yaitu penipuan email bisnis USD 120 juta, spearphishing kampanye pemilu AS 2016, vishing Twitter 2020, smishing Twilio 2022, dan modus file .apk "undangan pernikahan" di Indonesia. Setiap kasus dibahas dari sisi kronologi, modus, dampak, dan pelajaran yang dapat diambil.</p>
+  <div class="kotak"><h2>Daftar Isi</h2><ol id="daftar-isi"></ol></div>
+  <div id="isi">
+<p class="referensi">Disusun dengan 11 rujukan. <a href="#referensi">Lihat daftar referensi</a>.</p>
+
+<h2 id="pendahuluan">Pendahuluan</h2>
+<p>Teori menjadi lebih mudah dipahami ketika dikaitkan dengan peristiwa nyata. Kasus-kasus dalam artikel ini dipilih karena <strong>terdokumentasi dalam dokumen resmi</strong>, seperti rilis Departemen Kehakiman AS, laporan regulator, laporan insiden perusahaan, dan imbauan BSSN. Selain itu, kasus-kasus ini mewakili jenis phishing yang berbeda. Setiap kasus disajikan dengan pola yang sama agar mudah dibandingkan.</p>
+<blockquote>
+<p>Uraian modus disajikan secara umum untuk tujuan edukasi, bukan sebagai panduan teknis.</p>
+</blockquote>
+<h2 id="kasus-1-penipuan-email-bisnis-terhadap-dua-raksasa-internet-20132015">Kasus 1 — Penipuan Email Bisnis terhadap Dua Raksasa Internet (2013–2015)</h2>
+<p><strong>Jenis:</strong> Spear phishing / Business Email Compromise (BEC)</p>
+<p><strong>Kronologi ringkas</strong> <a href="#ref-1">[1]</a>:</p>
+<ul>
+<li>Sejak sekitar 2013 hingga 2015, Evaldas Rimasauskas, warga negara Lituania, menjalankan skema penipuan terhadap dua perusahaan AS: sebuah <strong>perusahaan teknologi multinasional</strong> dan sebuah <strong>perusahaan media sosial multinasional</strong>.</li>
+<li>Ia mendaftarkan perusahaan di Latvia dengan <strong>nama yang sama</strong> seperti produsen perangkat keras asal Asia yang merupakan mitra bisnis sah kedua korban, lalu membuka rekening di Latvia dan Siprus atas nama perusahaan tiruan tersebut.</li>
+<li>Email phishing dikirim kepada karyawan dan agen perusahaan korban, meminta agar pembayaran untuk barang dan jasa yang sah dialihkan ke rekening perusahaan tiruan.</li>
+<li>Total dana yang ditransfer mencapai <strong>lebih dari USD 120 juta</strong>.</li>
+<li>Pada 19 Desember 2019, ia dijatuhi hukuman <strong>60 bulan penjara</strong> setelah mengaku bersalah atas penipuan elektronik (<em>wire fraud</em>).</li>
+</ul>
+<p><strong>Modus umum:</strong> Peniruan identitas vendor tepercaya dengan memanfaatkan hubungan bisnis yang benar-benar ada dan transaksi bernilai besar yang rutin.</p>
+<p><strong>Dampak:</strong> Kerugian finansial ratusan juta dolar dan proses hukum lintas negara.</p>
+<p><strong>Pelajaran:</strong></p>
+<ol type="1">
+<li>Perusahaan besar dengan sumber daya keamanan yang kuat pun dapat menjadi korban.</li>
+<li><strong>Perubahan rekening tujuan pembayaran</strong> harus selalu diverifikasi melalui kanal kedua yang sudah diketahui sebelumnya, misalnya telepon ke kontak vendor yang tercatat.</li>
+<li>Proses keuangan perlu menerapkan persetujuan berlapis untuk transfer besar.</li>
+</ol>
+<h2 id="kasus-2-spearphishing-terhadap-kampanye-pemilu-presiden-as-2016">Kasus 2 — Spearphishing terhadap Kampanye Pemilu Presiden AS (2016)</h2>
+<p><strong>Jenis:</strong> Spear phishing oleh aktor negara</p>
+<p><strong>Kronologi ringkas</strong> <a href="#ref-2">[2]</a>:</p>
+<ul>
+<li>Pada 13 Juli 2018, juri agung di District of Columbia mendakwa <strong>12 perwira intelijen militer Rusia (GRU)</strong>.</li>
+<li>Menurut dakwaan, pada 2016 unit GRU 26165 melakukan <strong>spearphishing terhadap relawan dan karyawan kampanye presiden Hillary Clinton, termasuk ketua kampanyenya</strong>.</li>
+<li>Melalui spearphishing tersebut, pelaku mencuri nama pengguna dan kata sandi, lalu menggunakannya untuk mencuri isi email dan meretas komputer lain.</li>
+<li>Pelaku juga membobol jaringan DCCC dan DNC, mencuri email dan dokumen, memantau aktivitas komputer puluhan karyawan, dan memasang ratusan file berbahaya.</li>
+<li>Dokumen yang dicuri kemudian dipublikasikan untuk memengaruhi pemilu.</li>
+</ul>
+<p><strong>Modus umum:</strong> Email yang dipersonalisasi untuk mencuri kredensial akun email, kemudian digunakan untuk memperluas akses ke jaringan.</p>
+<p><strong>Dampak:</strong> Kebocoran komunikasi internal, gangguan proses demokrasi, dan implikasi geopolitik.</p>
+<p><strong>Pelajaran:</strong></p>
+<ol type="1">
+<li>Phishing dapat menjadi senjata dalam operasi intelijen dan memengaruhi proses demokrasi.</li>
+<li>Akun email pribadi milik individu berprofil tinggi merupakan target bernilai tinggi.</li>
+<li>Individu berisiko tinggi, seperti politisi, jurnalis, dan aktivis, sebaiknya menggunakan <strong>MFA tahan phishing</strong>. Google, misalnya, merekomendasikan Advanced Protection Program bagi kelompok ini <a href="#ref-3">[3]</a>.</li>
+</ol>
+<h2 id="kasus-3-vishing-terhadap-karyawan-twitter-juli-2020">Kasus 3 — Vishing terhadap Karyawan Twitter (Juli 2020)</h2>
+<!-- SLOT GAMBAR (16:9): Ilustrasi alur kasus vishing Twitter 2020 -->
+<figure><div class="slot rasio-169" data-file="ilustrasi-studi-kasus.jpg"><img src="../assets/images/ilustrasi-studi-kasus.jpg" alt="Ilustrasi alur kasus vishing Twitter 2020"></div><figcaption>Ilustrasi alur kasus vishing Twitter 2020</figcaption></figure>
+
+<p><strong>Jenis:</strong> Vishing / spearphishing suara yang dikombinasikan dengan situs phishing</p>
+<p><strong>Kronologi ringkas</strong> <a href="#ref-4">[4]</a>:</p>
+<ul>
+<li>Pada <strong>15 Juli 2020</strong>, seorang peretas berusia <strong>17 tahun</strong> dan rekan-rekannya membobol jaringan Twitter dan mengambil alih puluhan akun tokoh terkenal, termasuk akun Barack Obama, Jeff Bezos, dan Elon Musk.</li>
+<li>Pelaku <strong>menelepon karyawan Twitter dengan mengaku dari Help Desk departemen IT</strong> dan berpura-pura menanggapi masalah VPN. Masalah VPN memang sering terjadi sejak kerja jarak jauh diberlakukan.</li>
+<li>Karyawan diarahkan ke <strong>situs phishing yang tampak identik dengan situs VPN Twitter</strong> dan menggunakan domain bernama mirip.</li>
+<li>Saat karyawan memasukkan kredensial, pelaku langsung memasukkannya ke situs asli. Langkah ini memicu notifikasi MFA, dan sebagian karyawan menyetujuinya.</li>
+<li>Akun-akun yang diambil alih digunakan untuk menyebarkan penipuan “<em>double your bitcoin</em>”, dengan hasil curian lebih dari <strong>USD 118.000</strong> dalam bentuk bitcoin.</li>
+<li>NYDFS mencatat bahwa serangan ini <strong>tidak melibatkan malware, eksploit, ataupun backdoor</strong>, melainkan teknik yang mirip dengan penipuan tradisional.</li>
+</ul>
+<p><strong>Modus umum:</strong> Penyamaran sebagai tim IT internal melalui telepon, memanfaatkan konteks kerja jarak jauh, ditambah situs login palsu.</p>
+<p><strong>Dampak:</strong> Pengambilalihan akun-akun berpengaruh di platform global, kerugian finansial bagi korban penipuan kripto, kerusakan reputasi, dan sorotan regulator terkait keamanan pemilu.</p>
+<p><strong>Pelajaran:</strong></p>
+<ol type="1">
+<li><strong>MFA berbasis notifikasi atau kode masih dapat dikelabui</strong> jika pengguna memasukkan kredensial di situs palsu. Solusinya adalah MFA tahan phishing <a href="#ref-5">[5]</a>.</li>
+<li>Pelaku memanfaatkan <strong>konteks yang relevan</strong>, yaitu masalah VPN saat bekerja dari rumah.</li>
+<li>Akses ke alat internal yang sangat kuat perlu dibatasi dan diawasi secara ketat.</li>
+</ol>
+<h2 id="kasus-4-kampanye-smishing-terhadap-karyawan-twilio-agustus-2022">Kasus 4 — Kampanye Smishing terhadap Karyawan Twilio (Agustus 2022)</h2>
+<p><strong>Jenis:</strong> Smishing yang ditargetkan kepada karyawan</p>
+<p><strong>Kronologi ringkas</strong> <a href="#ref-6">[6]</a>:</p>
+<ul>
+<li>Twilio, penyedia platform komunikasi, mempublikasikan laporan insiden pada <strong>7 Agustus 2022</strong>.</li>
+<li>Karyawan menerima <strong>SMS phishing</strong> yang mengarahkan mereka ke situs berbahaya. Twilio mencatat bahwa pelaku tampaknya mampu <strong>mencocokkan nama karyawan dengan nomor telepon mereka</strong>.</li>
+<li>Twilio bekerja sama dengan operator seluler, registrar domain, dan penyedia hosting untuk menghentikan pesan dan URL berbahaya, tetapi pelaku terus berpindah operator dan penyedia hosting.</li>
+<li>Hasil investigasi menunjukkan <strong>209 pelanggan</strong> dari lebih dari 270.000 pelanggan dan <strong>93 pengguna Authy</strong> terdampak. Aktivitas tidak sah terakhir teramati pada 9 Agustus 2022.</li>
+<li>Para peneliti mengaitkan insiden ini dengan kampanye yang lebih luas, yang dijuluki <strong>“0ktapus”</strong> atau <strong>“Scatter Swine”</strong>, dan menyasar banyak perusahaan teknologi, telekomunikasi, dan kripto.</li>
+</ul>
+<p><strong>Modus umum:</strong> SMS yang mengatasnamakan tim IT internal dengan tautan ke halaman login palsu.</p>
+<p><strong>Dampak:</strong> Akses tidak sah ke data pelanggan dan dampak berantai terhadap pengguna layanan Twilio.</p>
+<p><strong>Pelajaran:</strong></p>
+<ol type="1">
+<li>Smishing bukan hanya ancaman bagi konsumen, tetapi juga bagi karyawan perusahaan teknologi.</li>
+<li>Serangan terhadap satu penyedia layanan dapat berdampak pada ribuan klien dan penggunanya.</li>
+<li>Kelompok yang sama kemudian didokumentasikan CISA sebagai <strong>Scattered Spider</strong>, yang terus menggunakan phishing, vishing, MFA fatigue, dan SIM swap <a href="#ref-7">[7]</a>. Hal ini menunjukkan bahwa pelaku terus mengembangkan teknik rekayasa sosialnya.</li>
+</ol>
+<h2 id="kasus-5-modus-file-.apk-undangan-pernikahan-melalui-whatsapp-indonesia-2023sekarang">Kasus 5 — Modus File .apk “Undangan Pernikahan” melalui WhatsApp (Indonesia, 2023–sekarang)</h2>
+<p><strong>Jenis:</strong> Phishing melalui aplikasi pesan instan dengan file aplikasi berbahaya</p>
+<p><strong>Kronologi ringkas:</strong></p>
+<ul>
+<li>Pada akhir Januari 2023, viral modus penipuan berupa pengiriman file bernama <strong>“Surat Undangan Pernikahan Digital.apk”</strong> melalui WhatsApp dari nomor tidak dikenal <a href="#ref-8">[8]</a>.</li>
+<li>OJK menyampaikan bahwa modus ini muncul setelah modus serupa yang mengatasnamakan <strong>kurir pengiriman paket</strong>. Kedua modus tersebut bertujuan mencuri data pribadi pengguna hingga menguras rekening. Dittipidsiber Bareskrim Polri juga menyelidiki modus ini <a href="#ref-9">[9]</a>.</li>
+<li>BSSN menjelaskan bahwa setelah dipasang, aplikasi tersebut meminta izin <strong>membaca, menerima, dan mengirim SMS</strong>. Dengan izin itu, pelaku dapat mengakses riwayat SMS-banking, termasuk kode atau PIN, lalu melakukan pengiriman uang dari rekening korban <a href="#ref-10">[10]</a>.</li>
+<li>Modus ini terus berevolusi dengan berbagai kedok lain, misalnya file .apk yang mengaku sebagai <strong>“Surat PHK dari Kantor Pusat”</strong> pada 2024 <a href="#ref-11">[11]</a>.</li>
+</ul>
+<p><strong>Modus umum:</strong> Memanfaatkan rasa ingin tahu dan rasa sungkan, misalnya terhadap undangan dari “kenalan” atau dokumen kantor. Korban dibujuk memasang aplikasi dari luar toko resmi dan memberikan izin SMS.</p>
+<p><strong>Dampak:</strong> Kerugian finansial langsung akibat pembobolan rekening serta pencurian data pribadi.</p>
+<p><strong>Pelajaran:</strong></p>
+<ol type="1">
+<li><strong>File .apk dari chat merupakan sinyal bahaya.</strong> Undangan, resi, atau surat resmi yang sah tidak perlu dipasang sebagai aplikasi.</li>
+<li><strong>Periksa izin aplikasi.</strong> Aplikasi undangan tidak membutuhkan izin membaca SMS.</li>
+<li>Pasang aplikasi hanya dari toko aplikasi resmi <a href="#ref-10">[10]</a>.</li>
+<li>Modus lama sering muncul kembali dengan kedok baru. Karena itu, kenali <strong>pola</strong>-nya, bukan hanya kedoknya.</li>
+</ol>
+<h2 id="analisis-perbandingan">Analisis Perbandingan</h2>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kasus</th>
+<th>Kanal</th>
+<th>Identitas yang ditiru</th>
+<th>Prinsip psikologis</th>
+<th>Kontrol yang dapat mencegah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BEC USD 120 juta</td>
+<td>Email</td>
+<td>Vendor mitra</td>
+<td>Kepercayaan, rutinitas</td>
+<td>Verifikasi perubahan rekening melalui kanal kedua</td>
+</tr>
+<tr class="even">
+<td>GRU 2016</td>
+<td>Email</td>
+<td>Tidak dirinci dalam rilis DOJ</td>
+<td>Personalisasi (spearphishing)</td>
+<td>MFA tahan phishing</td>
+</tr>
+<tr class="odd">
+<td>Twitter 2020</td>
+<td>Telepon dan situs palsu</td>
+<td>Help Desk IT</td>
+<td>Otoritas, bantuan (timbal balik)</td>
+<td>MFA tahan phishing, verifikasi panggilan</td>
+</tr>
+<tr class="even">
+<td>Twilio 2022</td>
+<td>SMS</td>
+<td>Tim IT internal</td>
+<td>Otoritas, urgensi</td>
+<td>MFA tahan phishing, pelaporan cepat</td>
+</tr>
+<tr class="odd">
+<td>APK Indonesia</td>
+<td>WhatsApp</td>
+<td>Kenalan/kurir/kantor</td>
+<td>Rasa ingin tahu, keakraban</td>
+<td>Tidak memasang file .apk, pembatasan izin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Benang merah:</strong> Dalam kelima kasus, pelaku <strong>menyamar sebagai pihak yang dipercaya korban</strong>. Teknik teknisnya sederhana, tetapi manipulasi sosialnya efektif. Hal ini memperkuat kesimpulan NYDFS bahwa serangan berdampak besar tidak selalu memerlukan teknik canggih <a href="#ref-4">[4]</a>.</p>
+<h2 id="kesimpulan">Kesimpulan</h2>
+<p>Kasus-kasus nyata menunjukkan bahwa phishing dapat menimpa siapa saja: perusahaan teknologi global, tim kampanye politik, penyedia infrastruktur komunikasi, hingga masyarakat umum di Indonesia. Kanalnya beragam, mulai dari email, telepon, SMS, hingga WhatsApp, tetapi polanya tetap konsisten, yaitu penyamaran dan manipulasi kepercayaan. Pelajaran terpenting dari kasus-kasus ini adalah pentingnya <strong>verifikasi melalui kanal independen</strong>, <strong>MFA tahan phishing</strong>, dan <strong>kewaspadaan terhadap permintaan memasang aplikasi atau memasukkan kredensial</strong>.</p>
+
+<div class="kotak"><h2 id="poin-penting">Poin Penting</h2><ol type="1">
+<li>Penipuan email bisnis dengan meniru vendor dapat menimbulkan kerugian lebih dari USD 120 juta, bahkan pada perusahaan besar <a href="#ref-1">[1]</a>.</li>
+<li>Spearphishing dapat dimanfaatkan aktor negara untuk memengaruhi proses demokrasi <a href="#ref-2">[2]</a>.</li>
+<li>Kasus Twitter 2020 membuktikan bahwa MFA biasa dapat dikelabui melalui situs palsu; MFA tahan phishing diperlukan <a href="#ref-4">[4]</a><a href="#ref-5">[5]</a>.</li>
+<li>Smishing terhadap karyawan Twilio menunjukkan dampak berantai terhadap pelanggan sebuah penyedia layanan <a href="#ref-6">[6]</a>.</li>
+<li>Di Indonesia, modus file .apk melalui WhatsApp terus berganti kedok; kenali polanya <a href="#ref-9">[9]</a><a href="#ref-10">[10]</a><a href="#ref-11">[11]</a>.</li>
+</ol>
+</div>
+<h2 id="referensi">Referensi</h2>
+<ol class="referensi">
+<li id="ref-1">U.S. Department of Justice, U.S. Attorney’s Office SDNY. (2019). <em>Lithuanian Man Sentenced To 5 Years In Prison For Theft Of Over $120 Million In Fraudulent Business Email Compromise Scheme</em>. <a href="https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business" class="uri">https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business</a></li>
+<li id="ref-2">U.S. Department of Justice, Office of Public Affairs. (2018). <em>Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election</em>. <a href="https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election" class="uri">https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election</a></li>
+<li id="ref-3">Thomas, K., &amp; Moscicki, A. / Google Security Blog. (2019). <em>New research: How effective is basic account hygiene at preventing hijacking</em>. <a href="https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html" class="uri">https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html</a></li>
+<li id="ref-4">New York State Department of Financial Services. (2020). <em>Twitter Investigation Report: A Report on Investigation of Twitter’s July 15, 2020 Cybersecurity Incident and the Implications for Election Security</em>. <a href="https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf" class="uri">https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf</a></li>
+<li id="ref-5">CISA. (2022). <em>Implementing Phishing-Resistant MFA (Fact Sheet)</em>. <a href="https://www.cisa.gov/sites/default/files/2023-01/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" class="uri">https://www.cisa.gov/sites/default/files/2023-01/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf</a></li>
+<li id="ref-6">Twilio. (2022). <em>Incident Report: Employee and Customer Account Compromise</em>. <a href="https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack" class="uri">https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack</a></li>
+<li id="ref-7">CISA, FBI, dkk. (2023, diperbarui 2025). <em>Scattered Spider (Cybersecurity Advisory AA23-320A)</em>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" class="uri">https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a</a></li>
+<li id="ref-8">Kompas.com. (2023, 28 Januari). <em>Waspadai, Modus Pencurian Data dengan “File” APK Undangan Pernikahan</em>. <a href="https://www.kompas.com/cekfakta/read/2023/01/28/090100082/waspadai-modus-pencurian-data-dengan-file-apk-undangan-pernikahan" class="uri">https://www.kompas.com/cekfakta/read/2023/01/28/090100082/waspadai-modus-pencurian-data-dengan-file-apk-undangan-pernikahan</a></li>
+<li id="ref-9">CNN Indonesia. (2023, 31 Januari). <em>OJK Ungkap Modus Penipuan Berkedok Undangan Digital yang Viral</em>. <a href="https://www.cnnindonesia.com/ekonomi/20230131091427-78-906874/ojk-ungkap-modus-penipuan-berkedok-undangan-digital-yang-viral" class="uri">https://www.cnnindonesia.com/ekonomi/20230131091427-78-906874/ojk-ungkap-modus-penipuan-berkedok-undangan-digital-yang-viral</a></li>
+<li id="ref-10">Badan Siber dan Sandi Negara (BSSN). (diakses 2026). <em>Imbauan Keamanan Modus Penipuan Menggunakan Undangan Pernikahan Elektronik .APK</em>. <a href="https://www.bssn.go.id/imbauan-keamanan-modus-penipuan-menggunakan-undangan-pernikahan-elektronik-apk/" class="uri">https://www.bssn.go.id/imbauan-keamanan-modus-penipuan-menggunakan-undangan-pernikahan-elektronik-apk/</a></li>
+<li id="ref-11">Kompas.com. (2024, 8 April). <em>Modus Penipuan File APK Kembali Muncul, Kali Ini “Surat PHK dari Kantor Pusat”</em>. <a href="https://www.kompas.com/tren/copy/2024/04/08/200000765/modus-penipuan-file-apk-kembali-muncul-kali-ini-surat-phk-dari-kantor-pusat" class="uri">https://www.kompas.com/tren/copy/2024/04/08/200000765/modus-penipuan-file-apk-kembali-muncul-kali-ini-surat-phk-dari-kantor-pusat</a></li>
+</ol>
+
+  </div>
+  <div class="lanjut" id="lanjut"></div>
+  <p><a href="../index.html">Kembali ke halaman utama</a></p>
+</main>
+<footer class="kaki"><div class="wadah"><b>Phishing Knowledge</b><br>Portal edukasi dan dokumentasi keamanan digital.<br>&copy; 2026 Phishing Knowledge</div></footer>
+<script src="../js/data-materi.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

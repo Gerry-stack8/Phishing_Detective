@@ -1,0 +1,7 @@
+# Rahasia: jangan pernah diunggah
+.env
+.env.*
+
+# File sementara Python
+__pycache__/
+*.pyc

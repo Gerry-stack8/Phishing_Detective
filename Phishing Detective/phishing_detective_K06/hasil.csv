@@ -9,3 +9,24 @@ P07,2026-12-19 22:45:43,web,BEBAS,Darurat! Unduh aplikasi bank terbaru lewat s.i
 P08,2026-12-19 22:45:53,web,BEBAS,"Malam ini ada acara makan bersama kelas, mau ikut?",0,AMAN
 P09,2026-12-19 22:46:02,web,BEBAS,Data Anda akan dipublikasikan kalau tebusan tidak dibayar dalam 24 jam.,50,WASPADA
 P10,2026-12-19 22:46:13,web,BEBAS,"SEGERA kirim kata sandi dan kode verifikasi, rekening anda diblokir",75,BERBAHAYA
+P12,2026-12-27 06:19:52,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
+P11,2026-12-27 06:41:29,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA
+P12,2026-12-27 08:55:25,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
+P12,2026-12-27 09:36:46,web,BEBAS,"Yth. Pelanggan NusaKirim, Kami menghubungi Anda terkait pengiriman paket yang tercatat atas nama Anda. Kurir kami telah mencoba mengantarkan paket, tetapi sistem mendeteksi adanya perbedaan antara alamat pengiriman dan data penerima. Untuk menghindari pengembalian paket ke pengirim, silakan lakukan verifikasi melalui halaman berikut: https://nusakirim-verifikasi.example/cek-paket Pada halaman tersebut, Anda diminta memasukkan nama lengkap, nomor telepon, alamat pengiriman, serta kode OTP yang di",35,WASPADA
+P12,2026-12-27 09:43:23,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
+P13,2026-12-27 13:52:19,web,BEBAS,URGENT! Rekening Anda terblokir. Segera lakukan verifikasi akun dan masukkan PIN serta OTP untuk menghindari pemblokiran permanen.,100,BERBAHAYA
+P14,2026-12-27 14:23:43,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P14,2026-12-27 14:23:48,web,S6,Paket belanja Anda sedang dalam shipping dan tiba besok.,0,AMAN
+P15,2026-12-27 14:26:32,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
+P16,2026-12-27 14:32:11,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P16,2026-12-27 14:41:51,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
+P16,2026-12-27 14:41:53,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN
+P16,2026-12-27 14:41:56,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA
+P16,2026-12-27 15:35:15,web,BEBAS,"**SELAMAT! ANDA TERPILIH SEBAGAI PENERIMA HADIAH KHUSUS** Kepada pengguna yang terhormat, Kami ingin menginformasikan bahwa akun Anda telah terpilih sebagai salah satu penerima program apresiasi pelanggan periode ini. Program ini merupakan bentuk penghargaan kepada pengguna yang telah menggunakan layanan kami dalam jangka waktu tertentu. Untuk melanjutkan proses penerimaan hadiah, Anda diwajibkan melakukan konfirmasi data penerima. Proses konfirmasi harus diselesaikan sebelum periode klaim berak",10,AMAN
+P16,2026-12-27 15:35:41,web,BEBAS,"**PEMBERITAHUAN PENTING – AKTIVITAS AKUN TIDAK WAJAR** Yth. Pengguna, Kami mendeteksi adanya aktivitas yang tidak biasa pada akun Anda. Berdasarkan pemeriksaan sistem, terdapat beberapa percobaan akses yang memerlukan konfirmasi lebih lanjut dari pemilik akun. Untuk menjaga keamanan layanan, akun Anda sementara masuk dalam status pembatasan. Jika tidak segera dilakukan verifikasi, beberapa layanan mungkin tidak dapat digunakan sampai proses pemeriksaan selesai. Kami meminta Anda untuk segera mel",40,WASPADA
+P17,2026-12-27 17:46:27,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P17,2026-12-27 17:50:42,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA
+P17,2026-12-27 17:51:00,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P17,2026-12-27 18:02:10,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P17,2026-12-27 18:02:20,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
+P17,2026-12-27 18:06:47,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN

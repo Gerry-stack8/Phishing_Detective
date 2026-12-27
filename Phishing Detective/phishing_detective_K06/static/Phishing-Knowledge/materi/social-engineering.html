@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meretas Pikiran Manusia: Social Engineering sebagai Fondasi Phishing | Phishing Knowledge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="kepala"><div class="wadah">
+  <a class="merek" href="../index.html">Phishing Knowledge<small>Digital Security Research &amp; Learning Portal</small></a>
+  <nav><a href="../index.html">Beranda</a><a href="../index.html#materi">Materi</a><a href="../index.html#tentang">Tentang</a></nav>
+</div></header>
+<main class="artikel">
+  <div class="remah"><a href="../index.html">Beranda</a> / <a href="../index.html#materi">Dasar Teori</a> / Meretas Pikiran Manusia: Social Engineering sebagai Fondasi Phishing</div>
+  <span class="label">Dasar Teori · Tingkat Menengah</span>
+  <h1>Meretas Pikiran Manusia: Social Engineering sebagai Fondasi Phishing</h1>
+  <p class="abstrak">Membahas konsep rekayasa sosial, hubungannya dengan phishing, prinsip-prinsip psikologi persuasi yang dimanfaatkan pelaku berdasarkan kajian akademik, serta contoh situasi sehari-hari.</p>
+  <div class="kotak"><h2>Daftar Isi</h2><ol id="daftar-isi"></ol></div>
+  <div id="isi">
+<p class="referensi">Disusun dengan 10 rujukan. <a href="#referensi">Lihat daftar referensi</a>.</p>
+<p class="kotak"><b>Pembaruan:</b> sejak ATT&amp;CK v19 (April 2026), Impersonation berkode T1684.001 (sebelumnya T1656), subteknik dari T1684 Social Engineering pada taktik Stealth. Sumber: <a href="https://attack.mitre.org/resources/updates/updates-april-2026/">catatan rilis MITRE</a>.</p>
+<h2 id="pendahuluan">Pendahuluan</h2>
+<p>Mengapa orang yang cerdas dan berpendidikan tetap dapat tertipu phishing? Jawabannya terletak pada <strong>social engineering</strong> atau rekayasa sosial. Serangan ini tidak menembus sistem dengan kode, tetapi dengan memanfaatkan cara kerja alami pikiran manusia, seperti kecenderungan untuk percaya, membantu, patuh pada otoritas, dan bereaksi cepat saat panik.</p>
+<p><a href="ciri-ciri.html">Artikel 3</a> telah memperkenalkan sinyal manipulasi secara singkat. Artikel ini membahas <strong>mengapa</strong> teknik-teknik tersebut efektif berdasarkan kajian psikologi dan penelitian akademik.</p>
+<h2 id="pengertian-social-engineering">1. Pengertian Social Engineering</h2>
+<p>CISA mendefinisikan serangan rekayasa sosial sebagai serangan di mana pelaku <strong>menggunakan interaksi manusia (kemampuan sosial)</strong> untuk memperoleh atau membobol informasi tentang suatu organisasi atau sistem komputernya. Pelaku dapat tampil sopan dan terhormat, misalnya mengaku sebagai karyawan baru, teknisi, atau peneliti. Jika informasi dari satu sumber belum cukup, ia dapat menghubungi orang lain dalam organisasi yang sama dan menggunakan informasi sebelumnya untuk menambah kredibilitas <a href="#ref-1">[1]</a>.</p>
+<p>INTERPOL memberikan definisi yang lebih luas: penipuan rekayasa sosial adalah <strong>penipuan yang mengeksploitasi kepercayaan seseorang</strong> untuk memperoleh uang secara langsung atau mendapatkan informasi rahasia guna melakukan kejahatan berikutnya. Kontak dapat terjadi melalui media sosial, telepon, maupun tatap muka <a href="#ref-2">[2]</a>.</p>
+<h2 id="hubungan-social-engineering-dengan-phishing">2. Hubungan Social Engineering dengan Phishing</h2>
+<!-- SLOT GAMBAR (16:9): Diagram hubungan social engineering dan phishing -->
+<figure><div class="slot rasio-169" data-file="ilustrasi-social-engineering.jpg"><img src="../assets/images/ilustrasi-social-engineering.jpg" alt="Diagram hubungan social engineering dan phishing"></div><figcaption>Diagram hubungan social engineering dan phishing</figcaption></figure>
+
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspek</th>
+<th>Social Engineering</th>
+<th>Phishing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cakupan</td>
+<td>Payung besar: semua bentuk manipulasi manusia</td>
+<td>Salah satu bentuk rekayasa sosial</td>
+</tr>
+<tr class="even">
+<td>Media</td>
+<td>Bisa tatap muka, telepon, atau elektronik</td>
+<td>Elektronik (email, SMS, chat, media sosial, telepon digital, QR)</td>
+</tr>
+<tr class="odd">
+<td>Contoh lain</td>
+<td>Membuntuti masuk ke gedung (<em>tailgating</em>), menyamar sebagai teknisi</td>
+<td>Email bank palsu, SMS kurir, vishing</td>
+</tr>
+</tbody>
+</table></div>
+<p>CISA menyatakan bahwa <strong>phishing adalah bentuk dari social engineering</strong> <a href="#ref-1">[1]</a>. MITRE ATT&amp;CK menegaskan bahwa semua bentuk phishing adalah rekayasa sosial yang dikirim secara elektronik <a href="#ref-3">[3]</a>. MITRE juga memiliki teknik tersendiri bernama <strong>Impersonation (T1684.001)</strong>, yaitu ketika pelaku menyamar sebagai pihak tepercaya untuk membujuk target melakukan sesuatu <a href="#ref-4">[4]</a>.</p>
+<p>Dengan kata lain, <strong>phishing adalah kendaraannya, sedangkan rekayasa sosial adalah mesinnya.</strong> Tanpa manipulasi psikologis, tautan berbahaya hanyalah teks yang diabaikan.</p>
+<h2 id="mengapa-manusia-rentan-dasar-psikologis">3. Mengapa Manusia Rentan? Dasar Psikologis</h2>
+<p>Manusia mengambil ribuan keputusan setiap hari dan sering mengandalkan “jalan pintas mental” (heuristik) untuk memutuskan dengan cepat. Dalam sebagian besar situasi, jalan pintas ini bermanfaat. Namun, pelaku phishing sengaja menciptakan situasi yang mendorong korban menggunakan jalan pintas tersebut, alih-alih berpikir secara hati-hati.</p>
+<p>Psikolog Robert B. Cialdini merumuskan <strong>prinsip-prinsip persuasi</strong> yang menjelaskan bagaimana orang terdorong untuk mengiyakan permintaan <a href="#ref-5">[5]</a>. Prinsip-prinsip ini banyak digunakan dalam penelitian phishing.</p>
+<h2 id="teknik-manipulasi-psikologis-yang-umum">4. Teknik Manipulasi Psikologis yang Umum</h2>
+<h3 id="otoritas-authority">4.1 Otoritas (<em>Authority</em>)</h3>
+<p>Orang cenderung patuh pada figur berwenang. Pelaku menyamar sebagai atasan, polisi, petugas pajak, bank, atau tim IT.</p>
+<ul>
+<li><strong>Contoh:</strong> Pelaku peretasan Twitter pada 2020 menelepon karyawan dengan <strong>mengaku dari Help Desk departemen IT Twitter</strong> <a href="#ref-6">[6]</a>.</li>
+<li><strong>Temuan riset:</strong> Studi Black dan Sarno (2023) terhadap 60 email menemukan bahwa partisipan <strong>paling kesulitan mengenali email phishing yang memanfaatkan prinsip otoritas</strong> serta komitmen/konsistensi <a href="#ref-7">[7]</a>.</li>
+</ul>
+<h3 id="urgensi-dan-kelangkaan-scarcity">4.2 Urgensi dan Kelangkaan (<em>Scarcity</em>)</h3>
+<p>Sesuatu yang terbatas atau mendesak terasa lebih berharga dan menuntut tindakan segera, misalnya “kesempatan terakhir”, “akun diblokir dalam 1 jam”, atau “kuota promo tersisa 5”. FTC mencatat pelaku sengaja menciptakan rasa mendesak agar korban bertindak tanpa berpikir <a href="#ref-8">[8]</a>.</p>
+<h3 id="rasa-takut-dan-ancaman">4.3 Rasa Takut dan Ancaman</h3>
+<p>Ketakutan menyempitkan fokus. Pesan seperti “tagihan menunggak”, “akun dibobol”, atau “Anda terlibat kasus hukum” membuat korban ingin segera “menyelesaikan masalah”.</p>
+<h3 id="timbal-balik-reciprocity">4.4 Timbal Balik (<em>Reciprocity</em>)</h3>
+<p>Orang merasa wajib membalas kebaikan. Pelaku memberi “bantuan” terlebih dahulu, seperti membantu mengatasi masalah VPN atau memberikan voucher, lalu meminta sesuatu sebagai balasannya.</p>
+<h3 id="rasa-suka-dan-keakraban-liking">4.5 Rasa Suka dan Keakraban (<em>Liking</em>)</h3>
+<p>Kita lebih mudah percaya pada orang yang kita sukai atau kenal. Inilah alasan pelaku menyamar sebagai teman, keluarga, atau menggunakan akun media sosial korban yang telah dibobol. Pusat Keamanan Siber Kanada mencatat bahwa suara hasil AI kini dapat meniru anggota keluarga atau teman <a href="#ref-9">[9]</a>.</p>
+<h3 id="bukti-sosial-social-proof">4.6 Bukti Sosial (<em>Social Proof</em>)</h3>
+<p>Orang mengikuti apa yang dilakukan orang lain, misalnya “Sudah 10.000 orang mengklaim hadiah ini” atau testimoni palsu dalam penipuan investasi.</p>
+<h3 id="komitmen-dan-konsistensi">4.7 Komitmen dan Konsistensi</h3>
+<p>Setelah melakukan langkah kecil, orang cenderung melanjutkan agar tetap konsisten. Pelaku memulai dengan permintaan ringan, seperti “konfirmasi nama”, lalu meningkat menjadi permintaan OTP.</p>
+<h3 id="pretexting-skenario-palsu">4.8 Pretexting (Skenario Palsu)</h3>
+<p>Pelaku membangun cerita latar yang masuk akal untuk membenarkan permintaannya. Advisori CISA tentang Scattered Spider menggambarkan rekayasa sosial berlapis yang sering terjadi melalui <strong>beberapa kali panggilan telepon</strong>. Panggilan awal digunakan untuk mempelajari prosedur pengaturan ulang kata sandi, sedangkan panggilan berikutnya digunakan untuk membujuk help desk mengatur ulang kata sandi atau memindahkan token MFA <a href="#ref-10">[10]</a>.</p>
+<h3 id="kelelahan-fatigue">4.9 Kelelahan (<em>Fatigue</em>)</h3>
+<p>Pelaku dapat mengirim notifikasi persetujuan MFA berulang kali hingga korban menekan “Setujui” karena lelah atau bingung. Teknik ini dikenal sebagai <strong>MFA fatigue</strong> atau <em>push bombing</em> <a href="#ref-10">[10]</a>.</p>
+<h2 id="contoh-situasi-sehari-hari">5. Contoh Situasi Sehari-hari</h2>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situasi</th>
+<th>Prinsip yang dimanfaatkan</th>
+<th>Respons yang tepat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chat WhatsApp: “Ma, ini nomor baru aku. HP rusak, tolong transfer dulu buat bayar servis.”</td>
+<td>Rasa suka/keakraban, urgensi</td>
+<td>Telepon nomor lama atau tanyakan hal yang hanya diketahui keluarga</td>
+</tr>
+<tr class="even">
+<td>Telepon dari “polisi” yang menyebut Anda terlibat paket narkoba dan harus membayar “uang jaminan”</td>
+<td>Otoritas, rasa takut</td>
+<td>Tutup telepon, hubungi kantor polisi melalui nomor resmi</td>
+</tr>
+<tr class="odd">
+<td>Email “HRD” berisi “Daftar Kenaikan Gaji 2026.xlsx”</td>
+<td>Rasa ingin tahu, otoritas</td>
+<td>Konfirmasi ke HRD melalui kanal internal</td>
+</tr>
+<tr class="even">
+<td>Pesan “Selamat! Anda terpilih mendapat saldo Rp5 juta, klik untuk klaim”</td>
+<td>Iming-iming, kelangkaan</td>
+<td>Abaikan dan laporkan</td>
+</tr>
+<tr class="odd">
+<td>Akun “CS resmi” menghubungi setelah Anda mengeluh di media sosial</td>
+<td>Timbal balik, otoritas</td>
+<td>Hubungi CS hanya melalui aplikasi atau situs resmi</td>
+</tr>
+<tr class="even">
+<td>Notifikasi login MFA muncul berkali-kali padahal Anda tidak sedang login</td>
+<td>Kelelahan</td>
+<td>Tolak semua permintaan dan segera ganti kata sandi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="membangun-imunitas-terhadap-manipulasi">6. Membangun “Imunitas” terhadap Manipulasi</h2>
+<p>Riset Black dan Sarno menunjukkan bahwa pengguna kesulitan mengenali phishing persuasif dalam berbagai kondisi tekanan waktu <a href="#ref-7">[7]</a>. Karena itu, pertahanan terbaik bukan sekadar “lebih teliti”, tetapi <strong>membangun kebiasaan</strong>:</p>
+<ol type="1">
+<li><strong>Kenali emosi sebagai sinyal.</strong> Jika sebuah pesan membuat Anda panik, takut, atau sangat senang, anggap itu sebagai tanda untuk berhenti sejenak.</li>
+<li><strong>Verifikasi melalui kanal kedua.</strong> Hubungi pihak terkait menggunakan nomor atau alamat yang Anda cari sendiri, bukan dari pesan tersebut.</li>
+<li><strong>Berani menolak otoritas.</strong> Atasan atau lembaga resmi yang sah akan memahami jika Anda melakukan verifikasi.</li>
+<li><strong>Tetapkan aturan pribadi.</strong> Misalnya, “Saya tidak pernah memberikan OTP kepada siapa pun” atau “Saya tidak memasang aplikasi dari file chat.”</li>
+</ol>
+<h2 id="kesimpulan">Kesimpulan</h2>
+<p>Rekayasa sosial adalah fondasi phishing. Pelaku memanfaatkan prinsip psikologis alami, seperti otoritas, urgensi, rasa takut, timbal balik, keakraban, bukti sosial, konsistensi, skenario palsu, dan kelelahan, agar korban bertindak tanpa berpikir panjang. Penelitian menunjukkan bahwa teknik berbasis otoritas termasuk yang paling sulit dikenali. Pertahanan yang efektif bertumpu pada kesadaran emosi sendiri, kebiasaan verifikasi melalui kanal independen, dan aturan pribadi yang tegas.</p>
+
+<div class="kotak"><h2 id="poin-penting">Poin Penting</h2><ol type="1">
+<li>Rekayasa sosial memanfaatkan interaksi dan kepercayaan manusia; phishing adalah salah satu bentuknya <a href="#ref-1">[1]</a><a href="#ref-2">[2]</a>.</li>
+<li>Prinsip persuasi seperti otoritas, urgensi, timbal balik, keakraban, dan bukti sosial menjadi senjata utama pelaku <a href="#ref-5">[5]</a>.</li>
+<li>Phishing berbasis otoritas termasuk yang paling sulit dikenali berdasarkan penelitian eksperimental <a href="#ref-7">[7]</a>.</li>
+<li>Teknik lanjutan meliputi pretexting berlapis dan MFA fatigue, seperti yang dicatat CISA pada kasus Scattered Spider <a href="#ref-10">[10]</a>.</li>
+<li>Emosi yang kuat merupakan sinyal untuk berhenti dan memverifikasi melalui kanal resmi.</li>
+</ol>
+</div>
+<h2 id="referensi">Referensi</h2>
+<ol class="referensi">
+<li id="ref-1">CISA. (2021). <em>Avoiding Social Engineering and Phishing Attacks</em>. <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" class="uri">https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks</a></li>
+<li id="ref-2">INTERPOL. (diakses 2026). <em>Social engineering scams</em>. <a href="https://www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams" class="uri">https://www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams</a></li>
+<li id="ref-3">MITRE Corporation. (diakses 2026). <em>Phishing, Technique T1566</em>. MITRE ATT&amp;CK. <a href="https://attack.mitre.org/techniques/T1566/" class="uri">https://attack.mitre.org/techniques/T1566/</a></li>
+<li id="ref-4">MITRE Corporation. (diakses 2026). <em>Social Engineering: Impersonation, Sub-technique T1684.001</em>. MITRE ATT&amp;CK. <a href="https://attack.mitre.org/techniques/T1684/001/" class="uri">https://attack.mitre.org/techniques/T1684/001/</a></li>
+<li id="ref-5">Cialdini, R. B. (2021). <em>Influence, New and Expanded: The Psychology of Persuasion</em>. Harper Business. (Buku; edisi awal terbit 1984.)</li>
+<li id="ref-6">New York State Department of Financial Services. (2020). <em>Twitter Investigation Report</em>. <a href="https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf" class="uri">https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf</a></li>
+<li id="ref-7">Black, J., &amp; Sarno, D. M. (2023). <em>The Influence of Time Pressure and Persuasion Principles on Phishing Detection</em>. Proceedings of the Human Factors and Ergonomics Society Annual Meeting. <a href="https://journals.sagepub.com/doi/10.1177/21695067231192442" class="uri">https://journals.sagepub.com/doi/10.1177/21695067231192442</a></li>
+<li id="ref-8">Puig, A. / Federal Trade Commission. (2023). <em>Scammers hide harmful links in QR codes to steal your information</em>. <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" class="uri">https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information</a></li>
+<li id="ref-9">Canadian Centre for Cyber Security. (diakses 2026). <em>Don’t take the bait: Recognize and avoid phishing attacks (ITSAP.00.101)</em>. <a href="https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks" class="uri">https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks</a></li>
+<li id="ref-10">CISA, FBI, dkk. (2023, diperbarui 2025). <em>Scattered Spider (Cybersecurity Advisory AA23-320A)</em>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" class="uri">https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a</a></li>
+</ol>
+
+  </div>
+  <div class="lanjut" id="lanjut"></div>
+  <p><a href="../index.html">Kembali ke halaman utama</a></p>
+</main>
+<footer class="kaki"><div class="wadah"><b>Phishing Knowledge</b><br>Portal edukasi dan dokumentasi keamanan digital.<br>&copy; 2026 Phishing Knowledge</div></footer>
+<script src="../js/data-materi.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -12,10 +12,18 @@ Versi terminal (Linux/Windows):
 
     python3 main.py          # Windows: python main.py
 
-Versi web (perlu Flask, sekali saja: `pip install flask`):
+Versi web (sekali saja: `pip install -r requirements.txt`):
 
     python3 app.py
     # lalu buka http://127.0.0.1:5000 di browser
+
+Database Neon (opsional): buat file `.env` di folder ini berisi satu baris
+`DATABASE_URL=...` dari dashboard Neon. File ini **jangan pernah diunggah**.
+Tabel yang dipakai: `scan_history`.
+Tanpa database, analisis dan hasil.csv tetap berjalan.
+
+Hosting (misalnya Render): build `pip install -r requirements.txt`,
+start `gunicorn app:app`, dan isi `DATABASE_URL` di menu Environment.
 
 Menjalankan tes otomatis:
 
@@ -28,9 +36,11 @@ Menjalankan tes otomatis:
     main.py           menu terminal: pilih skenario, analisis, riwayat, tulis hasil.csv
     Skenario.py       mesin deteksi: frasa, bobot, skor, status, rekomendasi, tes
     scenarios.json    8 skenario pesan dummy
+    database.py       simpan skor, status, indikator ke Neon PostgreSQL
+    requirements.txt  daftar library
     templates/        index.html  (struktur halaman web)
-    static/           style.css, script.js, logo
-    arsip_lama/       file lama sebelum digabung (tidak dipakai program)
+    static/           style.css, script.js, logo, images/, videos/
+    static/Phishing-Knowledge/   portal materi edukasi
     hasil.csv         dibuat otomatis oleh main.py (anonim)
 
 ## Alur program

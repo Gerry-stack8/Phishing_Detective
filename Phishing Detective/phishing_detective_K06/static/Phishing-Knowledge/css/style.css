@@ -1,0 +1,88 @@
+/* 1. Warna */
+:root{color-scheme:dark;--bg:#000;--panel:#191C23;--kartu:#222630;--garis:#363B47;--teks:#E5E7EB;--redup:#A1A1AA;--aksen:#60A5FA}
+/* 2. Dasar */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--teks);font:400 16px/1.7 Inter,system-ui,sans-serif}
+a{color:var(--aksen);overflow-wrap:anywhere}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{line-height:1.3}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:2px}
+.wadah{width:min(1040px,100% - 32px);margin:auto}
+/* 3. Header dan footer */
+.kepala,.kaki{background:var(--panel);border-color:var(--garis);border-style:solid;border-width:0}
+.kepala{border-bottom-width:1px;padding:16px 0}
+.kepala .wadah{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.merek{color:var(--teks);text-decoration:none;font-weight:700;font-size:1.15rem}
+.merek small{display:block;font-weight:400;font-size:.78rem;color:var(--redup)}
+nav a{margin-right:18px;color:var(--teks);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--aksen)}
+.kaki{background:transparent;border:0;padding:20px 0 28px;margin-top:0;color:var(--redup);font-size:.88rem}
+/* Logo di navbar dan footer */
+.merek-logo{display:flex;align-items:center;gap:12px}
+.logo-pk{width:60px;height:60px;object-fit:contain;flex-shrink:0}
+/* Footer: logo di kiri, tulisan di kanannya */
+.kaki .wadah{display:flex;align-items:center;gap:16px}
+.kaki .logo-pk{width:72px;height:72px}
+/* Foto tengah: di belakang bagian Materi, assets/images/middle-space.jpg */
+html,body{overflow-x:clip}
+#materi{position:relative}
+#materi::before{content:"";position:absolute;z-index:-1;top:-40px;left:50%;width:100vw;aspect-ratio:16/9;transform:translateX(-50%);background:linear-gradient(to bottom,var(--bg),transparent 25%,transparent 70%,var(--bg)),linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url("../assets/images/middle-space.jpg") center/cover no-repeat}
+/* 4. Slot gambar */
+.slot{background:var(--panel);overflow:hidden}
+.slot.kosong::after{content:"Slot gambar: " attr(data-file);display:flex;height:100%;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--redup);font-size:.82rem}
+.slot.kosong img{display:none}
+.rasio-banner{aspect-ratio:4/1}.rasio-169{aspect-ratio:16/9}
+/* 5. Beranda */
+/* Layar pembuka: video latar setinggi layar, tulisan di tengah */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 83px);min-height:calc(100svh - 83px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;margin-bottom:40px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+/* Lapisan gelap: angka 0.5 = tingkat kegelapan (0 terang, 1 hitam) */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 75%,var(--bg)),rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;max-width:760px;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero p,.redup{color:var(--redup)}
+.hero p{max-width:560px;margin-top:18px;font-size:1.1rem;color:#F1F5F9;text-wrap:balance;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+@media (max-width:700px){
+  .hero{padding:32px 18px}
+}
+.banner-penutup{position:relative}
+.banner-penutup img{width:100%;height:auto;filter:brightness(.55)}
+.banner-penutup .kaki .logo-pk{filter:none}
+.banner-penutup .kaki{position:absolute;right:0;bottom:0;left:0;background:rgba(0,0,0,.52);padding:12px 0;backdrop-filter:blur(2px)}
+.alat{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.alat input,.alat button{font:inherit;font-size:.9rem;background:var(--panel);color:var(--teks);border:1px solid var(--garis);border-radius:6px;padding:8px 12px}
+.alat input{flex:1 1 100%;max-width:420px}
+.alat .baris{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.alat button{cursor:pointer}
+.alat button[aria-pressed=true]{border-color:var(--aksen);color:var(--aksen)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.kartu{display:block;background:var(--kartu);border:1px solid var(--garis);border-radius:8px;overflow:hidden;color:var(--teks);text-decoration:none}
+a.kartu:hover{border-color:var(--aksen)}
+.kartu .isi{display:block;padding:16px}
+.kartu small{color:var(--aksen)}.kartu h3{font-size:1.05rem;margin:4px 0 6px}
+.kartu p{color:var(--redup);font-size:.9rem}
+#tentang{margin-top:48px;border-top:1px solid var(--garis);padding-top:24px;max-width:70ch}
+/* 6. Artikel */
+.artikel{width:min(720px,100% - 32px);margin:24px auto 0;font-size:1.05rem;line-height:1.85}
+.remah{font-size:.85rem;color:var(--redup);margin-bottom:24px}
+.label{color:var(--aksen);font-size:.85rem}
+.artikel h1{font-size:clamp(1.7rem,5vw,2.3rem);margin:8px 0 12px}
+.artikel h2{font-size:1.45rem;margin:40px 0 12px;scroll-margin-top:16px}
+.artikel h3{font-size:1.15rem;margin:28px 0 8px}
+.artikel p,.artikel ul,.artikel ol{margin-bottom:16px}
+.artikel ul,.artikel ol{padding-left:24px}
+.abstrak{font-size:1.1rem;color:var(--redup)}
+.kotak{background:var(--panel);border:1px solid var(--garis);border-radius:8px;padding:16px 20px;margin:28px 0}
+.kotak h2{font-size:1.05rem;margin:0 0 8px}
+figure{margin:28px 0}figure .slot{border:1px solid var(--garis);border-radius:8px}
+figcaption{font-size:.85rem;color:var(--redup);margin-top:6px}
+.tabel{overflow-x:auto;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1px solid var(--garis);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.referensi{font-size:.9rem;color:var(--redup)}
+.lanjut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--garis);padding-top:20px;margin-top:40px;font-size:.95rem}
+blockquote{border-left:3px solid var(--aksen);padding-left:16px;color:var(--redup);margin:20px 0}
+figure img{object-fit:contain}
+.artikel li{scroll-margin-top:16px}li:target{background:var(--kartu)}
+#daftar-isi{list-style:none;padding-left:0}
