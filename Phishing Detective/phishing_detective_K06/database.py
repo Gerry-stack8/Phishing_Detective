@@ -3,13 +3,16 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
-import psycopg2
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:      # tanpa python-dotenv, pakai environment variable saja
+    load_dotenv = None
 
 # .env dibaca dari folder yang sama dengan file ini,
 # dari folder mana pun Flask dijalankan.
 # utf-8-sig: tetap terbaca kalau Notepad menambahkan tanda BOM di awal file.
-load_dotenv(Path(__file__).resolve().parent / ".env", encoding="utf-8-sig")
+if load_dotenv:
+    load_dotenv(Path(__file__).resolve().parent / ".env", encoding="utf-8-sig")
 
 def get_connection():
     url = os.getenv("DATABASE_URL", "").strip()
@@ -28,6 +31,8 @@ def get_connection():
             "alamat host dari Neon."
         )
 
+    # Diimpor di sini supaya web tetap bisa jalan walau psycopg2 belum terpasang.
+    import psycopg2
     return psycopg2.connect(url, connect_timeout=10)
 
 # === FUNGSI PENYIMPANAN NEON ===

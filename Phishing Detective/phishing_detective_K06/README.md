@@ -6,13 +6,24 @@ sederhana), bukan AI atau machine learning.
 
 **Gunakan HANYA pesan simulasi.** Jangan masukkan password, OTP, PIN, atau data pribadi asli.
 
-## Cara menjalankan
+## Tujuan dan fitur
 
-Versi terminal (Linux/Windows):
+Banyak penipuan lewat pesan memancing korban agar terburu-buru. Aplikasi ini
+melatih pengguna mengenali tandanya sebelum bertindak.
+Fitur: skor 0-100, status, alasan per frasa, rekomendasi, skenario dummy,
+kode pseudonim, log anonim, versi web dan terminal.
+
+## Instalasi dan cara menjalankan (Linux)
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    pip install -r requirements.txt
+
+Versi terminal (tidak butuh library tambahan):
 
     python3 main.py          # Windows: python main.py
 
-Versi web (sekali saja: `pip install -r requirements.txt`):
+Versi web:
 
     python3 app.py
     # lalu buka http://127.0.0.1:5000 di browser
@@ -27,7 +38,26 @@ start `gunicorn app:app`, dan isi `DATABASE_URL` di menu Environment.
 
 Menjalankan tes otomatis:
 
-    python3 Skenario.py
+    python3 test_phishing.py   # uji assert: normal, batas, aneh, log, web
+    python3 Skenario.py        # contoh bawaan, lalu demo (ketik: keluar)
+
+## Contoh sesi (keluaran asli main.py, dipotong)
+
+    Pilih nomor skenario: 2
+    Skor risiko : 100/100
+    Status      : BERBAHAYA
+      - otp (+25) [Permintaan informasi sensitif]
+      - bit.ly (+25) [Tautan dan tindakan mencurigakan]
+
+## Dokumentasi algoritma
+
+`docs/flowchart.md` dan `docs/pseudocode.txt`.
+
+## Anggota dan peran
+
+- Ricky Bintan Raditya: (lengkapi NIM) layout visual dan backend
+- Muhammad Al Gerry (4332611051): UI, database, backend
+- Anggota lain: (lengkapi nama, NIM, peran)
 
 ## Struktur folder
 
@@ -66,10 +96,16 @@ Contoh perintah Linux untuk memeriksa hasil:
 
     cat hasil.csv
     grep BERBAHAYA hasil.csv
-    chmod 600 hasil.csv
+    chmod 640 hasil.csv      # pemilik baca/tulis, grup hanya baca
+    ls -l hasil.csv
+    sha256sum hasil.csv > hasil.sha256
+    sha256sum -c hasil.sha256
     python3 log_hasil.py     # ringkasan: jumlah pengguna, sebaran status
 
 ## Batasan
 
 - Pencocokan frasa sederhana, tidak memahami konteks kalimat.
 - Hasil AMAN bukan jaminan pesan benar-benar aman.
+- False positive: "Bank tidak pernah meminta password, PIN, atau OTP" bernilai 75.
+- False negative: penipuan tanpa frasa terdaftar bernilai 0.
+- Frasa yang tumpang tindih ("segera" dan "segera ambil") dihitung keduanya.

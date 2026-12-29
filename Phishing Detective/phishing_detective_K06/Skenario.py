@@ -180,7 +180,9 @@ def analisis_detail(pesan):
         raise TypeError("Pesan harus berupa teks (str).")
 
     # Ubah ke huruf kecil agar "OTP" dan "otp" dianggap sama.
-    teks = pesan.casefold()
+    # Spasi ganda, tab, dan baris baru disamakan menjadi satu spasi,
+    # supaya "kata   sandi" tetap terbaca sebagai "kata sandi".
+    teks = " ".join(pesan.casefold().split())
     skor_sebelum_batas = 0
     indikator_ditemukan = []
     alasan = []

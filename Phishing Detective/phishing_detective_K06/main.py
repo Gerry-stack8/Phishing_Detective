@@ -30,14 +30,18 @@ def baca_skenario():
 
     Hasilnya berupa list, misalnya:
     [{"id": 1, "judul": "Pesan normal", "pesan": "Halo ..."}, ...]
-    Kalau file hilang atau rusak, kembalikan list kosong (program tidak crash).
+    Hanya skenario yang punya id, judul, dan pesan yang dipakai. Kalau file
+    hilang atau rusak, kembalikan list kosong (program tidak crash).
     """
     try:
         with open(FILE_SKENARIO, "r", encoding="utf-8") as file:
-            return json.load(file)
+            data = json.load(file)
+        return [s for s in data
+                if isinstance(s, dict) and {"id", "judul", "pesan"} <= s.keys()
+                and isinstance(s["pesan"], str)]
     except FileNotFoundError:
         print("File scenarios.json tidak ditemukan.")
-    except json.JSONDecodeError:
+    except (ValueError, TypeError):
         print("Isi scenarios.json rusak (format JSON salah).")
     return []
 
@@ -138,7 +142,7 @@ def tampilkan_menu():
 
 def main():
     """Menjalankan program sampai pengguna memilih keluar."""
-    kode = buat_kode_pengguna()  # satu kode untuk satu kali program dijalankan
+    kode = buat_kode_pengguna()  # (1) satu kode untuk satu kali program dijalankan
 
     print("=== PHISHING DETECTIVE ===")
     print("PERINGATAN: Gunakan pesan SIMULASI saja.")
@@ -146,23 +150,28 @@ def main():
     print(f"Kode pengguna kamu: {kode}")
 
     while True:
-        tampilkan_menu()
-        pilihan = input("Pilih menu: ").strip()
+        tampilkan_menu()                          # (2)
+        pilihan = input("Pilih menu: ").strip()   # (3)
 
-        if pilihan == "1":
+        if pilihan == "1":                        # (4)
             pilih_skenario(kode)
-        elif pilihan == "2":
+        elif pilihan == "2":                      # (5)
             pesan = input("Masukkan teks pesan simulasi: ")
             proses_pesan(pesan, "BEBAS", kode)
-        elif pilihan == "3":
+        elif pilihan == "3":                      # (6)
             tampilkan_riwayat()
-        elif pilihan == "0":
+        elif pilihan == "0":                      # (7)
             print("Terima kasih. Tetap waspada!")
             break
-        else:
+        else:                                     # (8)
             print("Pilihan tidak valid. Silakan pilih kembali.")
 
 
 # Bagian ini menjalankan main() hanya saat file dibuka langsung (python main.py).
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):   # Ctrl+C atau Ctrl+D
+        print("\nProgram dihentikan.")
+    except OSError as error:                # contoh: hasil.csv terkunci
+        print(f"Berkas tidak bisa dibaca/ditulis: {type(error).__name__}")

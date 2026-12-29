@@ -66,7 +66,11 @@ function highlight(text, phrases) {
   const escapedPhrases = sorted.map(function (phrase) {
     return phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");   // tanda khusus regex diberi "\"
   });
-  const pattern = new RegExp(escapedPhrases.join("|"), "gi"); // g = semua, i = abaikan besar/kecil
+  // Spasi pada frasa boleh berupa spasi ganda/baris baru (\s+), dan frasa harus
+  // berdiri sebagai kata utuh, sama seperti aturan di Skenario.py.
+  const pattern = new RegExp(
+    "(?<![\\p{L}\\p{N}_])(?:" + escapedPhrases.join("|").replace(/ /g, "\\s+") +
+    ")(?![\\p{L}\\p{N}_])", "giu");
 
   let html = "";
   let lastIndex = 0;

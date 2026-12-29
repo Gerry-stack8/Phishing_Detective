@@ -60,7 +60,9 @@ def cari_id_skenario(pesan):
 def analisis():
     """Menerima pesan dari browser, menghitung skor, lalu mengirim hasilnya."""
     # silent=True: kalau kiriman bukan JSON yang benar, hasilnya None (tidak crash).
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):   # misalnya kiriman berupa list atau angka
+        data = {}
     pesan = data.get("pesan")
 
     # Pemeriksaan input: harus teks, tidak kosong, dan tidak terlalu panjang.
@@ -91,7 +93,10 @@ def analisis():
     # kalau bentuknya valid, supaya isian aneh tidak masuk ke hasil.csv.
     kode = data.get("kode")
     if kode_valid(kode):
-        tulis_hasil(kode, "web", cari_id_skenario(pesan), pesan, hasil)
+        try:
+            tulis_hasil(kode, "web", cari_id_skenario(pesan), pesan, hasil)
+        except OSError as error:   # contoh: hasil.csv sedang dibuka di Excel
+            app.logger.warning("hasil.csv tidak bisa ditulis (%s)", type(error).__name__)
     return jsonify(hasil)
 
 

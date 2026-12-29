@@ -38,7 +38,7 @@ def _baca_semua_baris():
     """Membaca seluruh baris hasil.csv sebagai list dictionary."""
     if not os.path.exists(FILE_HASIL):
         return []
-    with open(FILE_HASIL, "r", encoding="utf-8", newline="") as file:
+    with open(FILE_HASIL, "r", encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
 
 
@@ -50,7 +50,7 @@ def _migrasi_jika_perlu():
     """
     if not os.path.exists(FILE_HASIL):
         return
-    with open(FILE_HASIL, "r", encoding="utf-8", newline="") as file:
+    with open(FILE_HASIL, "r", encoding="utf-8-sig", newline="") as file:
         judul = file.readline().strip()
     if judul != ",".join(KOLOM_HASIL):
         cadangan = os.path.join(
@@ -118,7 +118,9 @@ def baca_riwayat(maksimal=10):
 
 def ringkasan():
     """Ringkasan hasil terkumpul: jumlah pengguna, analisis, dan sebaran status."""
-    baris = _baca_semua_baris()
+    # Baris rusak (kolom kurang atau skor bukan angka) dilewati, bukan bikin crash.
+    baris = [b for b in _baca_semua_baris()
+             if str(b.get("skor", "")).isdecimal() and b.get("kategori") and b.get("sumber")]
     pengguna = {b["kode"] for b in baris}
     status = Counter(b["kategori"] for b in baris)
     skor = [int(b["skor"]) for b in baris]

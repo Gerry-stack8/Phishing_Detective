@@ -1,0 +1,24 @@
+PSEUDOCODE - Phishing Detective
+
+A. Menu terminal (main.py, fungsi main). Nomor = komentar di kode.
+(1) kode <- buat_kode_pengguna()
+    ULANGI
+(2)   tampilkan_menu()
+(3)   pilihan <- input
+(4)   JIKA pilihan = "1": pilih_skenario(kode)
+(5)   JIKA "2": pesan <- input ; proses_pesan(pesan, "BEBAS", kode)
+(6)   JIKA "3": tampilkan_riwayat()
+(7)   JIKA "0": keluar
+(8)   SELAIN ITU: tampilkan "Pilihan tidak valid"
+
+B. Analisis pesan (Skenario.py, fungsi analisis_detail)
+    JIKA pesan bukan teks: tolak (TypeError)
+    teks <- huruf kecil, spasi dan baris baru dirapikan
+    skor <- 0
+    UNTUK setiap kategori, UNTUK setiap (frasa, bobot):
+        JIKA frasa muncul sebagai kata utuh: skor <- skor + bobot
+    skor <- nilai terkecil dari (skor, 100)
+    JIKA skor >= 60: BERBAHAYA
+    SELAIN JIKA skor >= 30: WASPADA
+    SELAIN ITU: AMAN
+    KEMBALIKAN skor, status, alasan, rekomendasi
