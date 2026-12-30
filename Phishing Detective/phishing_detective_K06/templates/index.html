@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
   <!-- url_for('static', ...) = cara Flask menulis alamat file di folder static -->
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='LogoTab.png') }}">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/LogoTab.png') }}">
 </head>
 
 <body>
@@ -18,7 +18,7 @@
   <header class="navbar">
     <div class="nav-content">
       <div class="logo">
-        <img src="{{ url_for('static', filename='Logo PD bg 1.png') }}" alt="Logo Phishing Detective">
+        <img src="{{ url_for('static', filename='images/logo-pd.png') }}" alt="Logo Phishing Detective">
       </div>
       <div class="brand">Phishing Detective</div>
       <nav class="nav-links" aria-label="Menu utama">
@@ -308,7 +308,7 @@
       <div class="footer-top">
         <!-- KIRI: logo, nama, dan slogan -->
         <div class="footer-brand">
-          <img src="{{ url_for('static', filename='Logo PD bg 1.png') }}" alt="Logo Phishing Detective">
+          <img src="{{ url_for('static', filename='images/logo-pd.png') }}" alt="Logo Phishing Detective">
           <div>
             <h2>Phishing Detective</h2>
             <p>Kenali, pahami, dan waspadai ancaman phishing di dunia digital.</p>
