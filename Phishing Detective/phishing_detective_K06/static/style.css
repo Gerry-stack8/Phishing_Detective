@@ -259,6 +259,49 @@ mark.sus {
   padding: 0 2px;
 }
 
+/* Tebakan pengguna sebelum analisis */
+.guess { border: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.guess legend { margin-bottom: 10px; font-weight: 700; }
+.guess label {
+  --warna-pilihan: #24B987;               /* Aman */
+  position: relative;
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: #F1F5F9;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--warna-pilihan) 28%, transparent), rgba(0, 0, 0, .35));
+  border: 1px solid color-mix(in srgb, var(--warna-pilihan) 55%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.guess .ikon { font-size: 26px; line-height: 1; }   /* emoji ada di index.html */
+.guess label:nth-of-type(2) { --warna-pilihan: #E9AD43; }  /* Waspada */
+.guess label:nth-of-type(3) { --warna-pilihan: #EF5350; }  /* Berbahaya */
+/* titik bulat disembunyikan, tetapi tetap bisa dipakai lewat keyboard */
+.guess input { position: absolute; opacity: 0; pointer-events: none; }
+.guess label:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--warna-pilihan) 35%, transparent);
+}
+.guess label:has(input:checked) {
+  background: linear-gradient(160deg, var(--warna-pilihan), color-mix(in srgb, var(--warna-pilihan) 65%, #000));
+  border-color: #fff;
+  color: #05080F;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warna-pilihan) 40%, transparent),
+              0 10px 24px color-mix(in srgb, var(--warna-pilihan) 45%, transparent);
+}
+.guess label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.guess-result { font-weight: 700; margin-bottom: 14px; }
+
 /* Diagram donat risk score: --skor dan --warna diisi oleh script.js */
 .risk-chart { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin: 12px 0 14px; }
 .donut {

@@ -73,6 +73,14 @@
           </select>
         </div>
 
+        <!-- Tebakan pengguna sebelum hasil ditampilkan -->
+        <fieldset class="guess">
+          <legend>Menurutmu, pesan ini…</legend>
+          <label><input type="radio" name="tebakan" value="AMAN"> <span class="ikon">🟩</span> Aman</label>
+          <label><input type="radio" name="tebakan" value="WASPADA"> <span class="ikon">🟨</span> Waspada</label>
+          <label><input type="radio" name="tebakan" value="BERBAHAYA"> <span class="ikon">🟥</span> Berbahaya</label>
+        </fieldset>
+
         <div class="button-row">
           <button type="submit" class="primary-button" id="analyzeButton">Analisis Pesan</button>
           <button type="button" class="secondary-button" id="clearButton">Hapus</button>
@@ -117,6 +125,7 @@
       <p class="result-label">Pesan yang diperiksa (frasa mencurigakan disorot):</p>
       <div class="message-box" id="checkedMessage"></div>
 
+      <p class="guess-result" id="guessResult" aria-live="polite"></p>
       <p class="result-label">Risk Score</p>
       <div class="risk-chart">
         <!-- Donat: bagian berwarna = skor pesan ini -->
@@ -142,12 +151,12 @@
       <ul class="indicator-list" id="indicatorList"></ul>
 
       <div class="recommendation">
-        <strong>Rekomendasi</strong>
+        <strong>⭐| Rekomendasi</strong>
         <p id="recommendationText"></p>
       </div>
     </section>
       <div class="card result-empty">
-        <h2 class="section-title">Hasil Analisis</h2>
+        <h2 class="section-title">📊 | Hasil Analisis</h2>
         <p>Belum ada hasil. Tempel pesan lalu tekan "Analisis Pesan".</p>
       </div>
     </div>
@@ -224,7 +233,7 @@
 
       <!-- PRIVASI -->
       <h3>Privasi</h3>
-      <p>Setiap analisis dicatat untuk pengujian: kode anonim, waktu, skenario, isi pesan (maksimal 500 karakter pertama), skor, dan tingkat risiko. Skor, tingkat risiko, dan frasa indikator juga disimpan di database. Jangan masukkan data asli.</p>
+      <p>Setiap analisis dicatat untuk pengujian: kode anonim, waktu, skenario, isi pesan (maksimal 500 karakter pertama), skor, tingkat risiko, serta tebakanmu. Kode, skenario, tebakan, skor, tingkat risiko, dan frasa indikator juga disimpan di database (tanpa isi pesan). Jangan masukkan data asli.</p>
 
       <!-- LANGKAH DARURAT -->
       <h3>Sudah terlanjur klik atau memberi data?</h3>

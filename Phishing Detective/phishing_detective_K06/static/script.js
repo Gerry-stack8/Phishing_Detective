@@ -147,6 +147,13 @@ function showResult(pesan, data) {
 // 4. MENGIRIM PESAN KE FLASK ----------------------------------------------
 // "async/await" = menunggu jawaban server tanpa membuat halaman macet.
 async function analyzeMessage(pesan) {
+  // Pengguna harus menebak dulu sebelum melihat hasil
+  const dipilih = document.querySelector('input[name="tebakan"]:checked');
+  if (!dipilih) {
+    formError.textContent = "Pilih dulu tebakanmu: Aman, Waspada, atau Berbahaya.";
+    return;
+  }
+  const tebakan = dipilih.value;
   analyzeButton.disabled = true;
   analyzeButton.textContent = "Menganalisis...";
   formError.textContent = "";
@@ -155,7 +162,7 @@ async function analyzeMessage(pesan) {
     const response = await fetch("/api/analisis", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pesan: pesan, kode: kodePengguna })   // data dikirim dalam bentuk JSON
+      body: JSON.stringify({ pesan: pesan, kode: kodePengguna, tebakan: tebakan })   // data dikirim dalam bentuk JSON
     });
     const data = await response.json();
 
@@ -165,6 +172,10 @@ async function analyzeMessage(pesan) {
       return;
     }
     showResult(pesan, data);
+    document.getElementById("guessResult").textContent = tebakan === data.status
+      ? "Tebakanmu tepat: " + tebakan + ". Lihat alasannya di bawah."
+      : "Tebakanmu " + tebakan + ", hasil sistem " + data.status + ". Lihat alasannya di bawah.";
+    dipilih.checked = false;   // pesan berikutnya ditebak lagi dari awal
   } catch (error) {
   console.error("Kesalahan komunikasi:", error);
 
@@ -187,7 +198,7 @@ async function loadScenarios() {
     daftarSkenario.forEach(function (skenario, index) {
       const option = document.createElement("option");
       option.value = index;                  // simpan nomor urut skenario
-      option.textContent = skenario.judul;
+      option.textContent = "Pesan simulasi " + (index + 1);  // judul disembunyikan agar jawaban tidak bocor
       scenarioSelect.appendChild(option);
     });
   } catch (error) {

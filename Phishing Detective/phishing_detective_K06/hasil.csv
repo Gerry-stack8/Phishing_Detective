@@ -1,42 +1,51 @@
-kode,waktu,sumber,skenario,pesan,skor,kategori
-P01,2026-12-19 22:44:00,web,BEBAS,"Besok kuliah Algoritma dimulai jam 10, ruangannya pindah ke lab 2 ya.",0,AMAN
-P02,2026-12-19 22:44:15,web,BEBAS,PERHATIAN! Rekening diblokir. Segera verifikasi akun lewat bit.ly/cek-rekening dan kirim OTP Anda.,95,BERBAHAYA
-P03,2026-12-19 22:44:27,web,BEBAS,Selamat! Anda pemenang undian berhadiah motor. Klik link berikut dan isi formulir untuk klaim hadiah.,100,BERBAHAYA
-P04,2026-12-19 22:44:42,web,BEBAS,Semua file kantor terenkripsi. Bayar tebusan agar kunci dekripsi diberikan.,95,BERBAHAYA
-P05,2026-12-19 22:45:17,web,BEBAS,Dari admin sistem: mohon kirim password akun Anda segera untuk pembaruan server.,35,WASPADA
-P06,2026-12-19 22:45:32,web,BEBAS,Paket Anda sudah dikirim kurir dan diperkirakan sampai besok siang.,0,AMAN
-P07,2026-12-19 22:45:43,web,BEBAS,Darurat! Unduh aplikasi bank terbaru lewat s.id/bankbaru supaya akun tidak diblokir.,45,WASPADA
-P08,2026-12-19 22:45:53,web,BEBAS,"Malam ini ada acara makan bersama kelas, mau ikut?",0,AMAN
-P09,2026-12-19 22:46:02,web,BEBAS,Data Anda akan dipublikasikan kalau tebusan tidak dibayar dalam 24 jam.,50,WASPADA
-P10,2026-12-19 22:46:13,web,BEBAS,"SEGERA kirim kata sandi dan kode verifikasi, rekening anda diblokir",75,BERBAHAYA
-P12,2026-12-27 06:19:52,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
-P11,2026-12-27 06:41:29,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA
-P12,2026-12-27 08:55:25,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
-P12,2026-12-27 09:36:46,web,BEBAS,"Yth. Pelanggan NusaKirim, Kami menghubungi Anda terkait pengiriman paket yang tercatat atas nama Anda. Kurir kami telah mencoba mengantarkan paket, tetapi sistem mendeteksi adanya perbedaan antara alamat pengiriman dan data penerima. Untuk menghindari pengembalian paket ke pengirim, silakan lakukan verifikasi melalui halaman berikut: https://nusakirim-verifikasi.example/cek-paket Pada halaman tersebut, Anda diminta memasukkan nama lengkap, nomor telepon, alamat pengiriman, serta kode OTP yang di",35,WASPADA
-P12,2026-12-27 09:43:23,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
-P13,2026-12-27 13:52:19,web,BEBAS,URGENT! Rekening Anda terblokir. Segera lakukan verifikasi akun dan masukkan PIN serta OTP untuk menghindari pemblokiran permanen.,100,BERBAHAYA
-P14,2026-12-27 14:23:43,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P14,2026-12-27 14:23:48,web,S6,Paket belanja Anda sedang dalam shipping dan tiba besok.,0,AMAN
-P15,2026-12-27 14:26:32,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
-P16,2026-12-27 14:32:11,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P16,2026-12-27 14:41:51,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA
-P16,2026-12-27 14:41:53,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN
-P16,2026-12-27 14:41:56,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA
-P16,2026-12-27 15:35:15,web,BEBAS,"**SELAMAT! ANDA TERPILIH SEBAGAI PENERIMA HADIAH KHUSUS** Kepada pengguna yang terhormat, Kami ingin menginformasikan bahwa akun Anda telah terpilih sebagai salah satu penerima program apresiasi pelanggan periode ini. Program ini merupakan bentuk penghargaan kepada pengguna yang telah menggunakan layanan kami dalam jangka waktu tertentu. Untuk melanjutkan proses penerimaan hadiah, Anda diwajibkan melakukan konfirmasi data penerima. Proses konfirmasi harus diselesaikan sebelum periode klaim berak",10,AMAN
-P16,2026-12-27 15:35:41,web,BEBAS,"**PEMBERITAHUAN PENTING – AKTIVITAS AKUN TIDAK WAJAR** Yth. Pengguna, Kami mendeteksi adanya aktivitas yang tidak biasa pada akun Anda. Berdasarkan pemeriksaan sistem, terdapat beberapa percobaan akses yang memerlukan konfirmasi lebih lanjut dari pemilik akun. Untuk menjaga keamanan layanan, akun Anda sementara masuk dalam status pembatasan. Jika tidak segera dilakukan verifikasi, beberapa layanan mungkin tidak dapat digunakan sampai proses pemeriksaan selesai. Kami meminta Anda untuk segera mel",40,WASPADA
-P17,2026-12-27 17:46:27,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P17,2026-12-27 17:50:42,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA
-P17,2026-12-27 17:51:00,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P17,2026-12-27 18:02:10,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P17,2026-12-27 18:02:20,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P17,2026-12-27 18:06:47,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN
-P18,2026-12-27 22:26:02,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P19,2026-12-29 18:26:20,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P20,2026-12-29 18:35:05,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN
-P20,2026-12-29 18:37:25,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA
-P20,2026-12-29 19:30:34,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA
-P20,2026-12-29 19:30:39,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA
-P20,2026-12-29 19:30:55,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA,35,WASPADA
-P20,2026-12-29 19:31:15,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly,85,BERBAHAYA
-P20,2026-12-29 19:31:28,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly secepatnya,85,BERBAHAYA
-P20,2026-12-29 19:31:43,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly secepatnya dapat hadiah uang tunai,85,BERBAHAYA
+kode,waktu,sumber,skenario,pesan,skor,kategori,tebakan,tepat
+P01,2026-12-19 22:44:00,web,BEBAS,"Besok kuliah Algoritma dimulai jam 10, ruangannya pindah ke lab 2 ya.",0,AMAN,,
+P02,2026-12-19 22:44:15,web,BEBAS,PERHATIAN! Rekening diblokir. Segera verifikasi akun lewat bit.ly/cek-rekening dan kirim OTP Anda.,95,BERBAHAYA,,
+P03,2026-12-19 22:44:27,web,BEBAS,Selamat! Anda pemenang undian berhadiah motor. Klik link berikut dan isi formulir untuk klaim hadiah.,100,BERBAHAYA,,
+P04,2026-12-19 22:44:42,web,BEBAS,Semua file kantor terenkripsi. Bayar tebusan agar kunci dekripsi diberikan.,95,BERBAHAYA,,
+P05,2026-12-19 22:45:17,web,BEBAS,Dari admin sistem: mohon kirim password akun Anda segera untuk pembaruan server.,35,WASPADA,,
+P06,2026-12-19 22:45:32,web,BEBAS,Paket Anda sudah dikirim kurir dan diperkirakan sampai besok siang.,0,AMAN,,
+P07,2026-12-19 22:45:43,web,BEBAS,Darurat! Unduh aplikasi bank terbaru lewat s.id/bankbaru supaya akun tidak diblokir.,45,WASPADA,,
+P08,2026-12-19 22:45:53,web,BEBAS,"Malam ini ada acara makan bersama kelas, mau ikut?",0,AMAN,,
+P09,2026-12-19 22:46:02,web,BEBAS,Data Anda akan dipublikasikan kalau tebusan tidak dibayar dalam 24 jam.,50,WASPADA,,
+P10,2026-12-19 22:46:13,web,BEBAS,"SEGERA kirim kata sandi dan kode verifikasi, rekening anda diblokir",75,BERBAHAYA,,
+P12,2026-12-27 06:19:52,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P11,2026-12-27 06:41:29,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA,,
+P12,2026-12-27 08:55:25,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P12,2026-12-27 09:36:46,web,BEBAS,"Yth. Pelanggan NusaKirim, Kami menghubungi Anda terkait pengiriman paket yang tercatat atas nama Anda. Kurir kami telah mencoba mengantarkan paket, tetapi sistem mendeteksi adanya perbedaan antara alamat pengiriman dan data penerima. Untuk menghindari pengembalian paket ke pengirim, silakan lakukan verifikasi melalui halaman berikut: https://nusakirim-verifikasi.example/cek-paket Pada halaman tersebut, Anda diminta memasukkan nama lengkap, nomor telepon, alamat pengiriman, serta kode OTP yang di",35,WASPADA,,
+P12,2026-12-27 09:43:23,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P13,2026-12-27 13:52:19,web,BEBAS,URGENT! Rekening Anda terblokir. Segera lakukan verifikasi akun dan masukkan PIN serta OTP untuk menghindari pemblokiran permanen.,100,BERBAHAYA,,
+P14,2026-12-27 14:23:43,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P14,2026-12-27 14:23:48,web,S6,Paket belanja Anda sedang dalam shipping dan tiba besok.,0,AMAN,,
+P15,2026-12-27 14:26:32,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P16,2026-12-27 14:32:11,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P16,2026-12-27 14:41:51,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P16,2026-12-27 14:41:53,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN,,
+P16,2026-12-27 14:41:56,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA,,
+P16,2026-12-27 15:35:15,web,BEBAS,"**SELAMAT! ANDA TERPILIH SEBAGAI PENERIMA HADIAH KHUSUS** Kepada pengguna yang terhormat, Kami ingin menginformasikan bahwa akun Anda telah terpilih sebagai salah satu penerima program apresiasi pelanggan periode ini. Program ini merupakan bentuk penghargaan kepada pengguna yang telah menggunakan layanan kami dalam jangka waktu tertentu. Untuk melanjutkan proses penerimaan hadiah, Anda diwajibkan melakukan konfirmasi data penerima. Proses konfirmasi harus diselesaikan sebelum periode klaim berak",10,AMAN,,
+P16,2026-12-27 15:35:41,web,BEBAS,"**PEMBERITAHUAN PENTING – AKTIVITAS AKUN TIDAK WAJAR** Yth. Pengguna, Kami mendeteksi adanya aktivitas yang tidak biasa pada akun Anda. Berdasarkan pemeriksaan sistem, terdapat beberapa percobaan akses yang memerlukan konfirmasi lebih lanjut dari pemilik akun. Untuk menjaga keamanan layanan, akun Anda sementara masuk dalam status pembatasan. Jika tidak segera dilakukan verifikasi, beberapa layanan mungkin tidak dapat digunakan sampai proses pemeriksaan selesai. Kami meminta Anda untuk segera mel",40,WASPADA,,
+P17,2026-12-27 17:46:27,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P17,2026-12-27 17:50:42,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA,,
+P17,2026-12-27 17:51:00,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P17,2026-12-27 18:02:10,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P17,2026-12-27 18:02:20,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P17,2026-12-27 18:06:47,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN,,
+P18,2026-12-27 22:26:02,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P19,2026-12-29 18:26:20,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P20,2026-12-29 18:35:05,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN,,
+P20,2026-12-29 18:37:25,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA,,
+P20,2026-12-29 19:30:34,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA,,
+P20,2026-12-29 19:30:39,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,,
+P20,2026-12-29 19:30:55,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA,35,WASPADA,,
+P20,2026-12-29 19:31:15,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly,85,BERBAHAYA,,
+P20,2026-12-29 19:31:28,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly secepatnya,85,BERBAHAYA,,
+P20,2026-12-29 19:31:43,web,BEBAS,OTP OTP OTP OTP OTP SEGERA SEGERA Password bit.ly secepatnya dapat hadiah uang tunai,85,BERBAHAYA,,
+P21,2026-12-30 08:50:20,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,,
+P22,2026-12-31 17:53:08,web,S1,"Halo, jadwal kuliah besok dimajukan jam 8 pagi ya.",0,AMAN,BERBAHAYA,0
+P22,2026-12-31 17:53:33,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,BERBAHAYA,0
+P22,2026-12-31 17:54:31,web,BEBAS,tolong berikan kode otp dan pin bank buat penanganan lebih lanjut oleh pihak bank,50,WASPADA,AMAN,0
+P22,2026-12-31 17:56:34,web,S8,"Nanti sore makan bareng di kantin, mau ikut?",0,AMAN,BERBAHAYA,0
+P22,2026-12-31 17:56:49,web,S7,Darurat! Unduh aplikasi pembaruan bank lewat tinyurl.com/update agar akun tidak dikunci.,45,WASPADA,AMAN,0
+P23,2026-12-31 18:02:18,web,S4,Seluruh database dan server Anda terenkripsi. Kirim ransom agar pemulihan data dapat dilakukan.,60,BERBAHAYA,WASPADA,0
+P23,2026-12-31 18:03:28,web,S2,URGENT! Rekening Anda terblokir. Segera klik bit.ly/verifikasi-bank dan masukkan PIN dan OTP Anda.,100,BERBAHAYA,WASPADA,0
+P23,2026-12-31 18:09:17,web,S5,Pemberitahuan penting dari admin: segera kirim kata sandi akun untuk pemeliharaan server.,35,WASPADA,WASPADA,1

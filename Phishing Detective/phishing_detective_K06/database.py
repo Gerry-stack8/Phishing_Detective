@@ -36,7 +36,19 @@ def get_connection():
     return psycopg2.connect(url, connect_timeout=10)
 
 # === FUNGSI PENYIMPANAN NEON ===
-def simpan_hasil(hasil):
+def kode_berikutnya():
+    """Kode unik antar perangkat (P30, P31, ...) dari sequence di Neon."""
+    conn = get_connection()
+    try:
+        with conn:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT nextval('kode_peserta')")
+                return f"P{cursor.fetchone()[0]:02d}"
+    finally:
+        conn.close()
+
+
+def simpan_hasil(hasil, kode=None, skenario=None, tebakan=None):
     conn = get_connection()
 
     try:
@@ -45,13 +57,18 @@ def simpan_hasil(hasil):
                 cursor.execute(
                     """
                     INSERT INTO scan_history
-                    (risk_score, classification, indicators)
-                    VALUES (%s, %s, %s::jsonb)
+                    (risk_score, classification, indicators,
+                     kode, skenario, tebakan, tepat)
+                    VALUES (%s, %s, %s::jsonb, %s, %s, %s, %s)
                     """,
                     (
                         hasil["skor"],
                         hasil["status"],
-                        json.dumps(hasil["indikator"])
+                        json.dumps(hasil["indikator"]),
+                        kode,
+                        skenario,
+                        tebakan,
+                        int(tebakan == hasil["status"]) if tebakan else None
                     )
                 )
     finally:

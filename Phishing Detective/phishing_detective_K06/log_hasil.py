@@ -19,7 +19,8 @@ from datetime import datetime
 
 FOLDER_PROGRAM = os.path.dirname(os.path.abspath(__file__))
 FILE_HASIL = os.path.join(FOLDER_PROGRAM, "hasil.csv")
-KOLOM_HASIL = ["kode", "waktu", "sumber", "skenario", "pesan", "skor", "kategori"]
+KOLOM_HASIL = ["kode", "waktu", "sumber", "skenario", "pesan", "skor", "kategori", "tebakan", "tepat"]
+PILIHAN_TEBAKAN = ("AMAN", "WASPADA", "BERBAHAYA")
 BATAS_PESAN = 500   # pesan lebih panjang dari ini dipotong saat dicatat
 
 POLA_KODE = re.compile(r"^P\d{2,}$")   # contoh sah: P01, P12, P105
@@ -52,10 +53,22 @@ def _migrasi_jika_perlu():
         return
     with open(FILE_HASIL, "r", encoding="utf-8-sig", newline="") as file:
         judul = file.readline().strip()
-    if judul != ",".join(KOLOM_HASIL):
-        cadangan = os.path.join(
-            FOLDER_PROGRAM, datetime.now().strftime("hasil_lama_%Y%m%d_%H%M%S.csv"))
-        os.rename(FILE_HASIL, cadangan)
+    if judul == ",".join(KOLOM_HASIL):
+        return
+    stempel = datetime.now().strftime("%Y%m%d_%H%M%S")
+    cadangan = os.path.join(os.path.dirname(FILE_HASIL), f"hasil_lama_{stempel}.csv")
+    try:
+        baris_lama = _baca_semua_baris()
+        os.rename(FILE_HASIL, cadangan)      # file lama tetap disimpan
+        if judul == ",".join(KOLOM_HASIL[:-2]):
+            # Hanya kurang kolom tebakan: data lama disalin ke file baru.
+            with open(FILE_HASIL, "w", encoding="utf-8", newline="") as file:
+                penulis = csv.DictWriter(file, KOLOM_HASIL, restval="",
+                                         extrasaction="ignore", lineterminator="\n")
+                penulis.writeheader()
+                penulis.writerows(baris_lama)
+    except OSError:
+        pass      # misalnya di Vercel (read-only): web tetap harus bisa dibuka
 
 
 def bersihkan_pesan(pesan):
@@ -82,7 +95,7 @@ def buat_kode_pengguna():
         return kode
 
 
-def tulis_hasil(kode, sumber, id_skenario, pesan, hasil):
+def tulis_hasil(kode, sumber, id_skenario, pesan, hasil, tebakan=""):
     """Menambahkan satu baris ke hasil.csv.
 
     sumber = "terminal" atau "web"; id_skenario = "S1".."S8" atau "BEBAS".
@@ -102,6 +115,8 @@ def tulis_hasil(kode, sumber, id_skenario, pesan, hasil):
                 bersihkan_pesan(pesan),
                 hasil["skor"],
                 hasil["status"],
+                tebakan,
+                int(tebakan == hasil["status"]) if tebakan else "",
             ])
 
 
@@ -124,7 +139,12 @@ def ringkasan():
     pengguna = {b["kode"] for b in baris}
     status = Counter(b["kategori"] for b in baris)
     skor = [int(b["skor"]) for b in baris]
+    ditebak = [b for b in baris if b.get("tepat") in ("0", "1")]
     return {
+        "jumlah_tebakan": len(ditebak),
+        "tebakan_tepat": sum(b["tepat"] == "1" for b in ditebak),
+        "keliru_per_skenario": dict(Counter(
+            b["skenario"] for b in ditebak if b["tepat"] == "0")),
         "jumlah_pengguna": len(pengguna),
         "jumlah_analisis": len(baris),
         "sebaran_status": dict(status),
@@ -145,5 +165,7 @@ if __name__ == "__main__":
     print(f"Rata-rata skor                : {r['rata_rata_skor']}")
     print(f"Sebaran status                : {r['sebaran_status']}")
     print(f"Per sumber                    : {r['per_sumber']}")
+    print(f"Tebakan tepat                 : {r['tebakan_tepat']} dari {r['jumlah_tebakan']}")
+    print(f"Sering keliru (per skenario)  : {r['keliru_per_skenario']}")
     if r["jumlah_pengguna"] < 10:
         print(f"Catatan: baru {r['jumlah_pengguna']} pengguna, target minimal 10 di luar kelompok.")

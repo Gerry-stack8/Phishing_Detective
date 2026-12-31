@@ -24,7 +24,8 @@ flowchart TD
 flowchart TD
     A([Mulai]) --> B{Pesan berupa teks?}
     B -- tidak --> C[TypeError] --> Z([Selesai])
-    B -- ya --> D[Huruf kecil dan rapikan spasi]
+    B -- ya --> Q[Pengguna menebak: Aman, Waspada, atau Berbahaya]
+    Q --> D[Huruf kecil dan rapikan spasi]
     D --> E[Cocokkan setiap frasa, jumlahkan bobot]
     E --> F[skor = min jumlah, 100]
     F --> G{skor >= 60?}

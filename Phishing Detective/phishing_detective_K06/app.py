@@ -21,9 +21,9 @@ from Skenario import INDIKATOR, analisis_detail
 # Fungsi membaca scenarios.json yang sama dengan program terminal.
 from main import baca_skenario
 # Log anonim yang sama dengan versi terminal (hasil.csv).
-from log_hasil import buat_kode_pengguna, kode_valid, tulis_hasil
+from log_hasil import PILIHAN_TEBAKAN, buat_kode_pengguna, kode_valid, tulis_hasil
 # Database untuk menyimpan hasil deteksi ke PostgreSQL (opsional).
-from database import simpan_hasil
+from database import kode_berikutnya, simpan_hasil
 
 app = Flask(__name__)
 
@@ -45,7 +45,11 @@ def daftar_skenario():
 @app.route("/api/kode", methods=["POST"])
 def kode_baru():
     """Memberi kode pseudonim baru (P01, P02, ...) untuk satu pengunjung."""
-    return jsonify({"kode": buat_kode_pengguna()})
+    try:
+        return jsonify({"kode": kode_berikutnya()})   # dari Neon: tidak kembar antar perangkat
+    except Exception as error:
+        app.logger.warning("Kode dari database gagal (%s)", type(error).__name__)
+        return jsonify({"kode": buat_kode_pengguna()})  # cadangan: dari hasil.csv
 
 
 def cari_id_skenario(pesan):
@@ -75,7 +79,12 @@ def analisis():
     hasil = analisis_detail(pesan)
     # Simpan ke database PostgreSQL (opsional). Kalau gagal, analisis tetap jalan.
     try:
-        simpan_hasil(hasil)
+        kode = data.get("kode")
+        tebakan = data.get("tebakan")
+        simpan_hasil(hasil,
+                     kode if kode_valid(kode) else None,
+                     cari_id_skenario(pesan),
+                     tebakan if tebakan in PILIHAN_TEBAKAN else None)
         app.logger.info("Tersimpan ke database")
     except RuntimeError as error:
         # Pesan buatan sendiri dari database.py, aman ditampilkan.
@@ -93,8 +102,11 @@ def analisis():
     # kalau bentuknya valid, supaya isian aneh tidak masuk ke hasil.csv.
     kode = data.get("kode")
     if kode_valid(kode):
+        tebakan = data.get("tebakan")
+        if tebakan not in PILIHAN_TEBAKAN:
+            tebakan = ""
         try:
-            tulis_hasil(kode, "web", cari_id_skenario(pesan), pesan, hasil)
+            tulis_hasil(kode, "web", cari_id_skenario(pesan), pesan, hasil, tebakan)
         except OSError as error:   # contoh: hasil.csv sedang dibuka di Excel
             app.logger.warning("hasil.csv tidak bisa ditulis (%s)", type(error).__name__)
     return jsonify(hasil)

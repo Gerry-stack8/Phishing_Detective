@@ -86,6 +86,26 @@ def uji_log_dan_cli():
     assert len(main.baca_skenario()) == 8
 
 
+def uji_tebakan():
+    """Tebakan pengguna dicatat, dan hasil.csv format lama tidak kehilangan data."""
+    with tempfile.TemporaryDirectory() as folder:
+        asli = log_hasil.FILE_HASIL
+        log_hasil.FILE_HASIL = os.path.join(folder, "hasil.csv")
+        try:
+            with open(log_hasil.FILE_HASIL, "w", encoding="utf-8") as f:
+                f.write("kode,waktu,sumber,skenario,pesan,skor,kategori\n"
+                        "P01,2026-12-01 10:00:00,web,S1,halo,0,AMAN\n")
+            log_hasil._migrasi_jika_perlu()
+            log_hasil.tulis_hasil("P02", "web", "S2", "otp", analisis_detail("otp"), "AMAN")
+            log_hasil.tulis_hasil("P02", "web", "S2", "otp", analisis_detail("otp"), "BERBAHAYA")
+            r = log_hasil.ringkasan()
+            assert r["jumlah_analisis"] == 3, r
+            assert (r["jumlah_tebakan"], r["tebakan_tepat"]) == (2, 1), r
+            assert r["keliru_per_skenario"] == {"S2": 1}, r
+        finally:
+            log_hasil.FILE_HASIL = asli
+
+
 def uji_web():
     try:
         import app as web
@@ -95,7 +115,7 @@ def uji_web():
     tercatat = []
     asli = web.tulis_hasil, web.simpan_hasil
     web.tulis_hasil = lambda *a: tercatat.append(a)
-    web.simpan_hasil = lambda hasil: (_ for _ in ()).throw(RuntimeError("tanpa database"))
+    web.simpan_hasil = lambda *a: (_ for _ in ()).throw(RuntimeError("tanpa database"))
     try:
         klien = web.app.test_client()
         assert klien.get("/").status_code == 200
@@ -115,6 +135,6 @@ def uji_web():
 
 if __name__ == "__main__":
     for uji in (uji_normal, uji_batas, uji_aneh, uji_panjang_dan_banyak_indikator,
-                uji_keterbatasan, uji_log_dan_cli, uji_web):
+                uji_keterbatasan, uji_log_dan_cli, uji_tebakan, uji_web):
         uji()
         print("LULUS", uji.__name__)

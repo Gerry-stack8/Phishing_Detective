@@ -98,15 +98,31 @@ def tampilkan_riwayat():
 # ----------------------------------------------------------------------
 # 4. PROSES UTAMA
 # ----------------------------------------------------------------------
+def minta_tebakan():
+    """Meminta keputusan pengguna sebelum hasil ditampilkan."""
+    pilihan = ["AMAN", "WASPADA", "BERBAHAYA"]
+    while True:
+        jawab = input("Menurutmu? 1=AMAN 2=WASPADA 3=BERBAHAYA: ")
+        try:
+            return pilihan[baca_pilihan(jawab, len(pilihan)) - 1]
+        except ValueError as error:
+            print(f"Pilihan tidak valid: {error}")
+
+
 def proses_pesan(pesan, id_skenario, kode):
     """Memeriksa satu pesan, menampilkan feedback, lalu mencatat hasilnya."""
     if not pesan.strip():
         print("Pesan masih kosong. Silakan coba lagi.")
         return
 
+    tebakan = minta_tebakan()
     hasil = analisis_detail(pesan)
     tampilkan_feedback(hasil)
-    tulis_hasil(kode, "terminal", id_skenario, pesan, hasil)
+    if tebakan == hasil["status"]:
+        print(f"Tebakanmu TEPAT: {tebakan}. Baca alasannya di atas.")
+    else:
+        print(f"Tebakanmu {tebakan}, hasil sistem {hasil['status']}. Cek alasan di atas.")
+    tulis_hasil(kode, "terminal", id_skenario, pesan, hasil, tebakan)
     print(f"Hasil dicatat di hasil.csv dengan kode {kode} (pesan simulasi ikut dicatat).")
 
 
@@ -118,7 +134,8 @@ def pilih_skenario(kode):
 
     print("\nDAFTAR SKENARIO (semua pesan hanya simulasi)")
     for nomor, skenario in enumerate(daftar, start=1):
-        print(f"  {nomor}. {skenario['judul']}")
+        # Judul tidak ditampilkan supaya jawaban tidak bocor sebelum menebak.
+        print(f"  {nomor}. Pesan simulasi {nomor}")
 
     try:
         nomor = baca_pilihan(input("Pilih nomor skenario: "), len(daftar))
